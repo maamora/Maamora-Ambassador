@@ -1,53 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 
 import '../../core/l10n/app_strings.dart';
 import '../../design_system/design_system.dart';
 
-/// Bottom bar, Maamora style — icon-only, like the approved reference:
-/// • 4 equal tabs (Accueil · Leaders · Partage · Portefeuille), no labels —
-///   the page title lives in the SharedAppBar above.
-/// • Active tab: a soft orange squircle (`primarySoft`) with the custom
-///   filled glyph in full `primary`, with a 1.0 → 1.15 spring + haptics.
-/// • Inactive tabs: quiet slate outline icons, no background.
-/// Profile is reached from the avatar in the top bar, not from here.
+/// Ambassador bottom bar — the maamora.ma app-design navigation:
+/// • white bar, outline icons (Lucide 400) with 11px labels; the selected
+///   destination is orange, the others muted grey;
+/// • the core action — Partage — is a raised orange disc in the middle with
+///   an orange glow (the design's « معاً » button);
+/// • a 5th slot opens the profile page (it stays a pushed route, exactly as
+///   the avatar in the top bar does).
 class SharedBottomNavBar extends StatefulWidget {
   const SharedBottomNavBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
+    this.onProfileTap,
   });
 
+  /// 0 Accueil · 1 Leaders · 2 Partage · 3 Portefeuille.
   final int currentIndex;
   final Function(int) onTap;
+
+  /// Opens the profile page; the slot is hidden when null.
+  final VoidCallback? onProfileTap;
 
   @override
   State<SharedBottomNavBar> createState() => _SharedBottomNavBarState();
 }
 
 class _SharedBottomNavBarState extends State<SharedBottomNavBar> {
-  @override
-  void didUpdateWidget(covariant SharedBottomNavBar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.currentIndex != oldWidget.currentIndex) {
-      HapticFeedback.selectionClick();
-    }
-  }
-
-  void _onTap(int index) {
+  void _select(int index) {
     if (index == widget.currentIndex) return;
-    HapticFeedback.lightImpact();
+    HapticFeedback.selectionClick();
     widget.onTap(index);
   }
 
   @override
   Widget build(BuildContext context) {
     final bottom = MediaQuery.of(context).padding.bottom;
-
-    // Material 3 navigation bar, Maamora style: icon + label for every
-    // destination (icon-only tabs were hard to read), the selected one sits
-    // on a soft orange pill that grows in when tapped.
     return DecoratedBox(
       decoration: BoxDecoration(
         color: MaamoraColors.surface,
@@ -63,33 +57,25 @@ class _SharedBottomNavBarState extends State<SharedBottomNavBar> {
       child: Padding(
         padding: EdgeInsets.only(bottom: bottom),
         child: SizedBox(
-          height: 68,
+          height: 64,
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _tab(
-                0,
-                MaamoraIcons.home,
-                MaamoraFilledGlyph.house,
-                context.tr('nav_home'),
+              _item(0, LucideIcons400.house, context.tr('nav_home')),
+              _item(1, LucideIcons400.trophy, context.tr('nav_board')),
+              _CenterAction(
+                label: context.tr('nav_share'),
+                active: widget.currentIndex == 2,
+                onTap: () => _select(2),
               ),
-              _tab(
-                1,
-                MaamoraIcons.board,
-                MaamoraFilledGlyph.trophy,
-                context.tr('nav_board'),
-              ),
-              _tab(
-                2,
-                MaamoraIcons.share,
-                MaamoraFilledGlyph.share,
-                context.tr('nav_share'),
-              ),
-              _tab(
-                3,
-                MaamoraIcons.wallet,
-                MaamoraFilledGlyph.wallet,
-                context.tr('nav_wallet'),
-              ),
+              _item(3, LucideIcons400.wallet, context.tr('nav_wallet')),
+              if (widget.onProfileTap != null)
+                _NavItem(
+                  icon: LucideIcons400.user,
+                  label: context.tr('nav_profile'),
+                  active: false,
+                  onTap: widget.onProfileTap!,
+                ),
             ],
           ),
         ),
@@ -97,58 +83,63 @@ class _SharedBottomNavBarState extends State<SharedBottomNavBar> {
     );
   }
 
-  Widget _tab(
-    int index,
-    IconData icon,
-    MaamoraFilledGlyph glyph,
-    String label,
-  ) {
-    final active = widget.currentIndex == index;
-    final reduced = MaamoraMotion.reduced(context);
-    final duration = reduced ? Duration.zero : MaamoraDurations.normal;
+  Widget _item(int index, IconData icon, String label) => _NavItem(
+    icon: icon,
+    label: label,
+    active: widget.currentIndex == index,
+    onTap: () => _select(index),
+  );
+}
+
+TextStyle _labelStyle(bool active) => GoogleFonts.tajawal(
+  fontSize: 11,
+  height: 1.2,
+  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+  color: active ? MaamoraColors.primaryText : MaamoraColors.textSecondary,
+);
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final duration = MaamoraMotion.reduced(context)
+        ? Duration.zero
+        : MaamoraDurations.fast;
     return Expanded(
       child: Semantics(
         button: true,
         selected: active,
         label: label,
         excludeSemantics: true,
-        onTap: () => _onTap(index),
+        onTap: onTap,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: () => _onTap(index),
+          onTap: onTap,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Pill indicator: grows from the icon's width when selected.
-              AnimatedContainer(
+              TweenAnimationBuilder<Color?>(
+                tween: ColorTween(
+                  end: active ? MaamoraColors.primary : MaamoraColors.textFaint,
+                ),
                 duration: duration,
-                curve: MaamoraMotion.standard,
-                width: active ? 60 : 32,
-                height: 32,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: active
-                      ? MaamoraColors.primarySoft
-                      : MaamoraColors.primarySoft.withValues(alpha: 0),
-                  borderRadius: BorderRadius.circular(MaamoraRadius.chip),
-                ),
-                child: _AnimatedNavIcon(
-                  outline: icon,
-                  glyph: glyph,
-                  active: active,
-                ),
+                builder: (context, c, _) => Icon(icon, size: 22, color: c),
               ),
               const SizedBox(height: MaamoraSpacing.xs),
               AnimatedDefaultTextStyle(
                 duration: duration,
-                style: GoogleFonts.cairo(
-                  fontSize: 12,
-                  height: 1.2,
-                  fontWeight: active ? FontWeight.w800 : FontWeight.w600,
-                  color: active
-                      ? MaamoraColors.primaryText
-                      : MaamoraColors.textSecondary,
-                ),
+                style: _labelStyle(active),
                 child: Text(
                   label,
                   maxLines: 1,
@@ -164,52 +155,90 @@ class _SharedBottomNavBarState extends State<SharedBottomNavBar> {
   }
 }
 
-/// Crossfades Lucide 200 outline → filled custom glyph and springs up
-/// on active, so the selected tab morphs instead of abruptly switching.
-class _AnimatedNavIcon extends StatelessWidget {
-  const _AnimatedNavIcon({
-    required this.outline,
-    required this.glyph,
+/// Raised orange disc for the main action, overlapping the bar's top edge.
+class _CenterAction extends StatelessWidget {
+  const _CenterAction({
+    required this.label,
     required this.active,
+    required this.onTap,
   });
 
-  final IconData outline;
-  final MaamoraFilledGlyph glyph;
+  final String label;
   final bool active;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween<double>(begin: 0, end: active ? 1 : 0),
-      duration: MaamoraMotion.reduced(context)
-          ? Duration.zero
-          : MaamoraDurations.normal * 2,
-      curve: Curves.easeOutBack,
-      builder: (context, t, child) {
-        final tc = t.clamp(0.0, 1.0);
-        return Transform.scale(
-          scale: 1.0 + 0.08 * tc,
-          child: Stack(
-            alignment: Alignment.center,
+    final reduced = MaamoraMotion.reduced(context);
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: label,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Icon(
-                outline,
-                size: 22,
-                color: Color.lerp(
-                  MaamoraColors.textSecondary,
-                  MaamoraColors.primary,
-                  tc,
+              Transform.translate(
+                offset: const Offset(0, -14),
+                child: AnimatedScale(
+                  scale: active ? 1.0 : 0.94,
+                  duration: reduced ? Duration.zero : MaamoraDurations.fast,
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: const LinearGradient(
+                        begin: AlignmentDirectional.topStart,
+                        end: AlignmentDirectional.bottomEnd,
+                        colors: [
+                          MaamoraGradients.heroOrangeTo,
+                          MaamoraColors.primary,
+                        ],
+                      ),
+                      border: Border.all(
+                        color: MaamoraColors.surface,
+                        width: 3,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: MaamoraColors.primary.withValues(alpha: 0.55),
+                          blurRadius: 18,
+                          offset: const Offset(0, 8),
+                          spreadRadius: -6,
+                        ),
+                      ],
+                    ),
+                    child: const Icon(
+                      LucideIcons400.share2,
+                      size: 22,
+                      color: MaamoraColors.onPrimary,
+                    ),
+                  ),
                 ),
               ),
-              Opacity(opacity: tc, child: child),
+              Transform.translate(
+                offset: const Offset(0, -10),
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _labelStyle(true).copyWith(
+                    color: active
+                        ? MaamoraColors.primaryText
+                        : MaamoraColors.textPrimary,
+                  ),
+                ),
+              ),
             ],
           ),
-        );
-      },
-      child: MaamoraFilledIcon(
-        glyph: glyph,
-        color: MaamoraColors.primary,
-        size: 22,
+        ),
       ),
     );
   }

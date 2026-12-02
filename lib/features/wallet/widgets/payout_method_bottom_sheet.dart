@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -295,11 +296,11 @@ class _PayoutMethodBottomSheetState
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           context.tr('payout_delete_title'),
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: GoogleFonts.tajawal(fontWeight: FontWeight.w700),
         ),
         content: Text(
           context.tr('payout_delete_msg'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 14,
             color: AppColors.onSurfaceVariant,
           ),
@@ -393,7 +394,7 @@ class _PayoutMethodBottomSheetState
                   children: [
                     Text(
                       context.tr('payout_mode_title'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: AppColors.onBackground,
@@ -402,7 +403,7 @@ class _PayoutMethodBottomSheetState
                     const SizedBox(height: 4),
                     Text(
                       context.tr('payout_friday'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 13,
                         color: AppColors.onSurfaceVariant,
                       ),
@@ -413,7 +414,7 @@ class _PayoutMethodBottomSheetState
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(
-                    Icons.close_rounded,
+                    LucideIcons400.x,
                     color: AppColors.onSurfaceVariant,
                   ),
                   style: IconButton.styleFrom(
@@ -448,11 +449,11 @@ class _PayoutMethodBottomSheetState
                 ),
                 labelColor: AppColors.primary,
                 unselectedLabelColor: AppColors.onSurfaceVariant,
-                labelStyle: GoogleFonts.cairo(
+                labelStyle: GoogleFonts.tajawal(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
-                unselectedLabelStyle: GoogleFonts.cairo(
+                unselectedLabelStyle: GoogleFonts.tajawal(
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
@@ -462,7 +463,7 @@ class _PayoutMethodBottomSheetState
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.account_balance_rounded, size: 16),
+                        const Icon(LucideIcons400.landmark, size: 16),
                         const SizedBox(width: 8),
                         Flexible(
                           child: Text(
@@ -479,7 +480,7 @@ class _PayoutMethodBottomSheetState
                       mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.local_atm_rounded, size: 16),
+                        const Icon(LucideIcons400.banknote, size: 16),
                         const SizedBox(width: 8),
                         Flexible(
                           child: Text(
@@ -527,7 +528,7 @@ class _PayoutMethodBottomSheetState
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Icon(
-                          Icons.verified_user_outlined,
+                          LucideIcons400.shieldCheck,
                           size: 18,
                           color: MaamoraColors.success,
                         ),
@@ -535,7 +536,7 @@ class _PayoutMethodBottomSheetState
                         Expanded(
                           child: Text(
                             context.tr('payout_security_note'),
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 12,
                               color: AppColors.onSurfaceVariant,
                               height: 1.4,
@@ -572,7 +573,7 @@ class _PayoutMethodBottomSheetState
                             )
                           : Text(
                               context.tr('payout_save'),
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.tajawal(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -586,13 +587,13 @@ class _PayoutMethodBottomSheetState
                       child: TextButton.icon(
                         onPressed: _isSaving ? null : _removePayoutMethod,
                         icon: const Icon(
-                          Icons.delete_outline_rounded,
+                          LucideIcons400.trash2,
                           size: 16,
                           color: AppColors.error,
                         ),
                         label: Text(
                           context.tr('payout_delete'),
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.error,
@@ -618,7 +619,7 @@ class _PayoutMethodBottomSheetState
         // Bank Selector
         Text(
           context.tr('payout_lbl_bank'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: AppColors.onSurfaceVariant,
@@ -637,7 +638,7 @@ class _PayoutMethodBottomSheetState
               value: _selectedBank,
               isExpanded: true,
               icon: const Icon(
-                Icons.keyboard_arrow_down_rounded,
+                LucideIcons400.chevronDown,
                 color: AppColors.onSurfaceVariant,
               ),
               items: kMoroccanBanks.map((bank) {
@@ -656,7 +657,7 @@ class _PayoutMethodBottomSheetState
                         ),
                         child: Text(
                           bank.code != '999' ? bank.code : '•••',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -669,7 +670,7 @@ class _PayoutMethodBottomSheetState
                           bank.code == '999'
                               ? context.tr('payout_bank_other')
                               : bank.name,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.onBackground,
@@ -694,7 +695,7 @@ class _PayoutMethodBottomSheetState
         // Account Holder Name
         Text(
           context.tr('payout_lbl_holder'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: AppColors.onSurfaceVariant,
@@ -710,7 +711,7 @@ class _PayoutMethodBottomSheetState
           ),
           child: TextField(
             controller: _bankAccountHolderController,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.onBackground,
@@ -723,7 +724,7 @@ class _PayoutMethodBottomSheetState
                 fontSize: 13,
               ),
               icon: Icon(
-                Icons.person_outline,
+                LucideIcons400.user,
                 size: 20,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -738,7 +739,7 @@ class _PayoutMethodBottomSheetState
           children: [
             Text(
               context.tr('payout_lbl_rib'),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
                 color: AppColors.onSurfaceVariant,
@@ -746,7 +747,7 @@ class _PayoutMethodBottomSheetState
             ),
             Text(
               '${ribDigits.length}/24',
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: isRibComplete
@@ -821,14 +822,14 @@ class _PayoutMethodBottomSheetState
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Icon(
-                        Icons.content_paste_rounded,
+                        LucideIcons400.clipboardPaste,
                         size: 14,
                         color: AppColors.primary,
                       ),
                       const SizedBox(width: 4),
                       Text(
                         context.tr('payout_paste'),
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: AppColors.primary,
@@ -844,7 +845,7 @@ class _PayoutMethodBottomSheetState
         const SizedBox(height: 8),
         Text(
           context.tr('payout_rib_hint'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             color: AppColors.onSurfaceVariant,
           ),
@@ -860,7 +861,7 @@ class _PayoutMethodBottomSheetState
         // Provider Dropdown
         Text(
           context.tr('payout_lbl_org'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: AppColors.onSurfaceVariant,
@@ -879,7 +880,7 @@ class _PayoutMethodBottomSheetState
               value: _selectedCashProvider,
               isExpanded: true,
               icon: const Icon(
-                Icons.keyboard_arrow_down_rounded,
+                LucideIcons400.chevronDown,
                 color: AppColors.onSurfaceVariant,
               ),
               items: kCashPickupProviders.map((provider) {
@@ -887,7 +888,7 @@ class _PayoutMethodBottomSheetState
                   value: provider,
                   child: Text(
                     provider,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.onBackground,
@@ -908,7 +909,7 @@ class _PayoutMethodBottomSheetState
         // Recipient Full Name
         Text(
           context.tr('payout_lbl_name'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: AppColors.onSurfaceVariant,
@@ -924,7 +925,7 @@ class _PayoutMethodBottomSheetState
           ),
           child: TextField(
             controller: _cashRecipientController,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.onBackground,
@@ -937,7 +938,7 @@ class _PayoutMethodBottomSheetState
                 fontSize: 13,
               ),
               icon: Icon(
-                Icons.badge_outlined,
+                LucideIcons400.idCard,
                 size: 20,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -949,7 +950,7 @@ class _PayoutMethodBottomSheetState
         // CIN
         Text(
           context.tr('payout_lbl_cin'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: AppColors.onSurfaceVariant,
@@ -986,7 +987,7 @@ class _PayoutMethodBottomSheetState
                 fontSize: 13,
               ),
               icon: Icon(
-                Icons.credit_card_rounded,
+                LucideIcons400.creditCard,
                 size: 20,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -998,7 +999,7 @@ class _PayoutMethodBottomSheetState
         // Agency Note / City
         Text(
           context.tr('payout_lbl_city'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 11,
             fontWeight: FontWeight.w800,
             color: AppColors.onSurfaceVariant,
@@ -1014,7 +1015,7 @@ class _PayoutMethodBottomSheetState
           ),
           child: TextField(
             controller: _cashAgencyNoteController,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.onBackground,
@@ -1027,7 +1028,7 @@ class _PayoutMethodBottomSheetState
                 fontSize: 13,
               ),
               icon: Icon(
-                Icons.location_on_outlined,
+                LucideIcons400.mapPin,
                 size: 20,
                 color: AppColors.onSurfaceVariant,
               ),

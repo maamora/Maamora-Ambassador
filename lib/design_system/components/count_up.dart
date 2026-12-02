@@ -61,7 +61,7 @@ class CountUpText extends StatelessWidget {
     final text = '${prefix ?? ''}$formatted${suffix ?? ''}';
     return Text(
       text,
-      style: style ?? GoogleFonts.cairo(),
+      style: style ?? GoogleFonts.tajawal(),
       textAlign: textAlign,
       maxLines: maxLines,
       overflow: overflow,
@@ -135,7 +135,7 @@ class CountUpPoints extends StatelessWidget {
           label,
           style:
               labelStyle ??
-              GoogleFonts.cairo(color: MaamoraColors.textSecondary),
+              GoogleFonts.tajawal(color: MaamoraColors.textSecondary),
         ),
       ],
     );

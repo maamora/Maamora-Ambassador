@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../design_system/design_system.dart';
@@ -168,7 +169,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                   children: [
                     Text(
                       context.tr('edit_title'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: _onBackground,
@@ -177,7 +178,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                     const SizedBox(height: 4),
                     Text(
                       context.tr('edit_sub'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 13,
                         color: _onSurfaceVariant,
                       ),
@@ -185,10 +186,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                   ],
                 ),
                 IconButton(
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    color: _onSurfaceVariant,
-                  ),
+                  icon: const Icon(LucideIcons400.x, color: _onSurfaceVariant),
                   onPressed: () => Navigator.of(context).pop(),
                   tooltip: context.tr('edit_close'),
                 ),
@@ -199,7 +197,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
             // Templates label
             Text(
               context.tr('edit_templates'),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
                 color: _onSurfaceVariant,
@@ -219,7 +217,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                     child: ChoiceChip(
                       label: Text(
                         t['title']!,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 12,
                           fontWeight: isSelected
                               ? FontWeight.w700
@@ -249,7 +247,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
               children: [
                 Text(
                   context.tr('edit_content'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     color: _onSurfaceVariant,
@@ -258,13 +256,13 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                 TextButton.icon(
                   onPressed: _resetToDefault,
                   icon: const Icon(
-                    Icons.restart_alt_rounded,
+                    LucideIcons400.rotateCcw,
                     size: 14,
                     color: _primary,
                   ),
                   label: Text(
                     context.tr('edit_reset'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: _primary,
@@ -297,7 +295,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                     controller: _controller,
                     maxLines: 7,
                     minLines: 4,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 14,
                       color: _onBackground,
                       height: 1.45,
@@ -318,7 +316,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                     Row(
                       children: [
                         const Icon(
-                          Icons.info_outline_rounded,
+                          LucideIcons400.info,
                           size: 14,
                           color: MaamoraColors.primaryText,
                         ),
@@ -326,7 +324,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                         Expanded(
                           child: Text(
                             context.tr('edit_missing_link'),
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 11,
                               color: MaamoraColors.primaryText,
                               fontWeight: FontWeight.w600,
@@ -343,7 +341,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                             ),
                             child: Text(
                               context.tr('edit_add_link'),
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.tajawal(
                                 fontSize: 12,
                                 color: _primary,
                                 fontWeight: FontWeight.w700,
@@ -374,7 +372,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                     ),
                     child: Text(
                       context.tr('edit_cancel'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -397,7 +395,7 @@ class _EditMessageBottomSheetState extends State<EditMessageBottomSheet> {
                     ),
                     child: Text(
                       context.tr('edit_save'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: MaamoraColors.onPrimary,

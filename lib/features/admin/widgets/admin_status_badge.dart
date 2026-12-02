@@ -30,7 +30,7 @@ class AdminStatusBadge extends StatelessWidget {
       ),
       child: Text(
         _badgeLabel(context, status),
-        style: GoogleFonts.cairo(
+        style: GoogleFonts.tajawal(
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: config.foreground,

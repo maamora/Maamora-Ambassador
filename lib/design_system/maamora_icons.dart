@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons_200.dart';
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 
 /// ─────────────────────────────────────────────────────────────────────────────
@@ -12,63 +12,64 @@ import 'package:lucide_icons_flutter/lucide_icons_500.dart';
 /// gain bolt) are custom painters — still part of this single family.
 /// ─────────────────────────────────────────────────────────────────────────────
 
-/// Base Lucide outline (200) — the app-wide entry point.
+/// Base Lucide outline (400 ≈ the 1.8px stroke of the app-design) — the
+/// app-wide entry point.
 abstract final class MaamoraIcons {
   // Navigation & identity
-  static const IconData home = LucideIcons200.house;
-  static const IconData board = LucideIcons200.trophy;
-  static const IconData share = LucideIcons200.share2;
-  static const IconData wallet = LucideIcons200.wallet;
+  static const IconData home = LucideIcons400.house;
+  static const IconData board = LucideIcons400.trophy;
+  static const IconData share = LucideIcons400.share2;
+  static const IconData wallet = LucideIcons400.wallet;
 
   // Share screen
-  static const IconData link = LucideIcons200.link;
-  static const IconData copy = LucideIcons200.copy;
-  static const IconData qrCode = LucideIcons200.qrCode;
-  static const IconData paste = LucideIcons200.clipboardPaste;
-  static const IconData restart = LucideIcons200.rotateCcw;
-  static const IconData send = LucideIcons200.send;
-  static const IconData edit = LucideIcons200.pencil;
-  static const IconData whatsapp = LucideIcons200.messageCircle;
+  static const IconData link = LucideIcons400.link;
+  static const IconData copy = LucideIcons400.copy;
+  static const IconData qrCode = LucideIcons400.qrCode;
+  static const IconData paste = LucideIcons400.clipboardPaste;
+  static const IconData restart = LucideIcons400.rotateCcw;
+  static const IconData send = LucideIcons400.send;
+  static const IconData edit = LucideIcons400.pencil;
+  static const IconData whatsapp = LucideIcons400.messageCircle;
 
   // Dashboard
-  static const IconData users = LucideIcons200.users;
-  static const IconData referral = LucideIcons200.userPlus;
-  static const IconData level = LucideIcons200.award;
-  static const IconData timer = LucideIcons200.timer;
-  static const IconData plus = LucideIcons200.plus;
-  static const IconData groupAdd = LucideIcons200.userRoundPlus;
+  static const IconData users = LucideIcons400.users;
+  static const IconData referral = LucideIcons400.userPlus;
+  static const IconData level = LucideIcons400.award;
+  static const IconData timer = LucideIcons400.timer;
+  static const IconData plus = LucideIcons400.plus;
+  static const IconData groupAdd = LucideIcons400.userRoundPlus;
 
   // Leaderboard
-  static const IconData location = LucideIcons200.mapPin;
-  static const IconData arrowUp = LucideIcons200.arrowUp;
-  static const IconData medal = LucideIcons200.medal;
-  static const IconData crown = LucideIcons200.crown;
+  static const IconData location = LucideIcons400.mapPin;
+  static const IconData arrowUp = LucideIcons400.arrowUp;
+  static const IconData medal = LucideIcons400.medal;
+  static const IconData crown = LucideIcons400.crown;
 
   // Wallet & earnings
-  static const IconData payments = LucideIcons200.banknoteArrowUp;
-  static const IconData verifiedUser = LucideIcons200.shieldCheck;
-  static const IconData shoppingBag = LucideIcons200.shoppingBag;
-  static const IconData payout = LucideIcons200.banknoteArrowDown;
-  static const IconData bank = LucideIcons200.landmark;
-  static const IconData cash = LucideIcons200.banknote;
-  static const IconData receipt = LucideIcons200.receiptText;
-  static const IconData chevronRight = LucideIcons200.chevronRight;
+  static const IconData payments = LucideIcons400.banknoteArrowUp;
+  static const IconData verifiedUser = LucideIcons400.shieldCheck;
+  static const IconData shoppingBag = LucideIcons400.shoppingBag;
+  static const IconData payout = LucideIcons400.banknoteArrowDown;
+  static const IconData bank = LucideIcons400.landmark;
+  static const IconData cash = LucideIcons400.banknote;
+  static const IconData receipt = LucideIcons400.receiptText;
+  static const IconData chevronRight = LucideIcons400.chevronRight;
 
   // Rewards / gamification
-  static const IconData flame = LucideIcons200.flame;
-  static const IconData trophy = LucideIcons200.trophy;
-  static const IconData gift = LucideIcons200.ticket;
-  static const IconData sparkles = LucideIcons200.sparkles;
-  static const IconData check = LucideIcons200.check;
+  static const IconData flame = LucideIcons400.flame;
+  static const IconData trophy = LucideIcons400.trophy;
+  static const IconData gift = LucideIcons400.ticket;
+  static const IconData sparkles = LucideIcons400.sparkles;
+  static const IconData check = LucideIcons400.check;
 
   // Generic
-  static const IconData close = LucideIcons200.x;
-  static const IconData info = LucideIcons200.info;
-  static const IconData settings = LucideIcons200.settings;
-  static const IconData language = LucideIcons200.globe;
-  static const IconData back = LucideIcons200.chevronLeft;
-  static const IconData arrowForward = LucideIcons200.arrowRight;
-  static const IconData logout = LucideIcons200.logOut;
+  static const IconData close = LucideIcons400.x;
+  static const IconData info = LucideIcons400.info;
+  static const IconData settings = LucideIcons400.settings;
+  static const IconData language = LucideIcons400.globe;
+  static const IconData back = LucideIcons400.chevronLeft;
+  static const IconData arrowForward = LucideIcons400.arrowRight;
+  static const IconData logout = LucideIcons400.logOut;
 
   // Emphasized (500) — "filled" emphasis inside chips & buttons.
   static const IconData trophyFilled = LucideIcons500.trophy;

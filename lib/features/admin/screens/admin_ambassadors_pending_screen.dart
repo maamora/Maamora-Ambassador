@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/design/app_motion.dart';
 import 'package:flutter/services.dart';
@@ -159,7 +160,7 @@ class _AdminAmbassadorsPendingScreenState
         shape: RoundedRectangleBorder(borderRadius: MaamoraRadius.cardR),
         title: Text(
           ctx.tr('ad_accept_confirm_title'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 17,
             fontWeight: FontWeight.w800,
             color: _onBackground,
@@ -167,14 +168,14 @@ class _AdminAmbassadorsPendingScreenState
         ),
         content: Text(
           ctx.tr('ad_accept_confirm_body', args: {'name': name}),
-          style: GoogleFonts.cairo(fontSize: 14, color: _onBackground),
+          style: GoogleFonts.tajawal(fontSize: 14, color: _onBackground),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: Text(
               ctx.tr('common_cancel'),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 color: _onSurfaceVariant,
                 fontWeight: FontWeight.w600,
               ),
@@ -405,7 +406,7 @@ class _AdminAmbassadorsPendingScreenState
                   context.tr('ad_tab_candidatures'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
                     color: _onBackground,
@@ -413,7 +414,7 @@ class _AdminAmbassadorsPendingScreenState
                 ),
                 Text(
                   context.tr('ad_apps_screen_title'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 13,
                     color: _onSurfaceVariant,
                   ),
@@ -439,14 +440,14 @@ class _AdminAmbassadorsPendingScreenState
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(
-                      Icons.notifications_rounded,
+                      LucideIcons400.bell,
                       color: MaamoraColors.onPrimary,
                       size: 16,
                     ),
                     const SizedBox(width: MaamoraSpacing.xs + 2),
                     Text(
                       '${_candidates.length} ${context.tr('ad_pending_count')}',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
                         color: MaamoraColors.onPrimary,
@@ -513,7 +514,7 @@ class _CandidateCard extends StatelessWidget {
                         backgroundColor: MaamoraColors.primarySoft,
                         child: Text(
                           candidate.initials,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 14,
                             fontWeight: FontWeight.w800,
                             color: MaamoraColors.primaryText,
@@ -533,7 +534,7 @@ class _CandidateCard extends StatelessWidget {
                                   candidate.displayName(context),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.cairo(
+                                  style: GoogleFonts.tajawal(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
                                     color: _onBackground,
@@ -544,7 +545,7 @@ class _CandidateCard extends StatelessWidget {
                               Text(
                                 candidate.createdAt,
                                 textDirection: TextDirection.ltr,
-                                style: GoogleFonts.cairo(
+                                style: GoogleFonts.tajawal(
                                   fontSize: 11,
                                   color: _onSurfaceVariant,
                                 ),
@@ -555,7 +556,7 @@ class _CandidateCard extends StatelessWidget {
                             children: [
                               const ExcludeSemantics(
                                 child: Icon(
-                                  Icons.location_on_outlined,
+                                  LucideIcons400.mapPin,
                                   size: 12,
                                   color: _onSurfaceVariant,
                                 ),
@@ -566,7 +567,7 @@ class _CandidateCard extends StatelessWidget {
                                   candidate.displayCity(context),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.cairo(
+                                  style: GoogleFonts.tajawal(
                                     fontSize: 12,
                                     color: _onSurfaceVariant,
                                   ),
@@ -585,7 +586,7 @@ class _CandidateCard extends StatelessWidget {
                             ? Duration.zero
                             : MaamoraDurations.normal,
                         child: const Icon(
-                          Icons.keyboard_arrow_down_rounded,
+                          LucideIcons400.chevronDown,
                           color: _onSurfaceVariant,
                         ),
                       ),
@@ -636,7 +637,7 @@ class _CandidateCard extends StatelessWidget {
                                     ),
                                     child: Text(
                                       context.tr('ad_reject'),
-                                      style: GoogleFonts.cairo(
+                                      style: GoogleFonts.tajawal(
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
@@ -656,12 +657,12 @@ class _CandidateCard extends StatelessWidget {
                                             ),
                                           )
                                         : const Icon(
-                                            Icons.check_circle_rounded,
+                                            LucideIcons400.circleCheck,
                                             size: 16,
                                           ),
                                     label: Text(
                                       context.tr('ad_accept_btn'),
-                                      style: GoogleFonts.cairo(
+                                      style: GoogleFonts.tajawal(
                                         fontWeight: FontWeight.w700,
                                       ),
                                     ),
@@ -714,7 +715,7 @@ class _DetailRow extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.cairo(fontSize: 13, color: _onSurfaceVariant),
+            style: GoogleFonts.tajawal(fontSize: 13, color: _onSurfaceVariant),
           ),
           const SizedBox(width: MaamoraSpacing.md),
           Expanded(
@@ -724,7 +725,7 @@ class _DetailRow extends StatelessWidget {
               textDirection: TextDirection.ltr,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: _onBackground,
@@ -771,7 +772,7 @@ class _RejectDialogState extends State<_RejectDialog> {
           'ad_refuse_btn',
           args: {'name': widget.candidate.displayName(context)},
         ),
-        style: GoogleFonts.cairo(
+        style: GoogleFonts.tajawal(
           fontSize: 17,
           fontWeight: FontWeight.w800,
           color: _onBackground,
@@ -783,7 +784,7 @@ class _RejectDialogState extends State<_RejectDialog> {
         children: [
           Text(
             context.tr('ad_refuse_reason'),
-            style: GoogleFonts.cairo(fontSize: 13, color: _onSurfaceVariant),
+            style: GoogleFonts.tajawal(fontSize: 13, color: _onSurfaceVariant),
           ),
           const SizedBox(height: MaamoraSpacing.md),
           TextField(
@@ -796,7 +797,7 @@ class _RejectDialogState extends State<_RejectDialog> {
             },
             decoration: InputDecoration(
               hintText: context.tr('ad_refuse_hint'),
-              hintStyle: GoogleFonts.cairo(
+              hintStyle: GoogleFonts.tajawal(
                 color: _onSurfaceVariant,
                 fontSize: 13,
               ),
@@ -809,7 +810,7 @@ class _RejectDialogState extends State<_RejectDialog> {
               ),
               contentPadding: const EdgeInsets.all(MaamoraSpacing.md),
             ),
-            style: GoogleFonts.cairo(fontSize: 14, color: _onBackground),
+            style: GoogleFonts.tajawal(fontSize: 14, color: _onBackground),
           ),
         ],
       ),
@@ -818,7 +819,7 @@ class _RejectDialogState extends State<_RejectDialog> {
           onPressed: () => Navigator.of(context).pop(),
           child: Text(
             context.tr('common_cancel'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               color: _onSurfaceVariant,
               fontWeight: FontWeight.w600,
             ),
@@ -841,7 +842,7 @@ class _RejectDialogState extends State<_RejectDialog> {
           ),
           child: Text(
             context.tr('ad_refuse_confirm'),
-            style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+            style: GoogleFonts.tajawal(fontWeight: FontWeight.w700),
           ),
         ),
       ],

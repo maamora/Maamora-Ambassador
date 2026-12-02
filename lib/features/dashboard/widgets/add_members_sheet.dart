@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -100,7 +101,7 @@ class _AddMembersSheetState extends State<AddMembersSheet> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _StepButton(
-                icon: Icons.remove_rounded,
+                icon: LucideIcons400.minus,
                 label: '-1',
                 enabled: _count > 1,
                 onTap: () => _setCount(_count - 1),
@@ -127,7 +128,7 @@ class _AddMembersSheetState extends State<AddMembersSheet> {
               ),
               const SizedBox(width: AppSpacing.lg),
               _StepButton(
-                icon: Icons.add_rounded,
+                icon: LucideIcons400.plus,
                 label: '+1',
                 enabled: _count < _max,
                 onTap: () => _setCount(_count + 1),
@@ -172,7 +173,7 @@ class _AddMembersSheetState extends State<AddMembersSheet> {
             label: _count == 1
                 ? context.tr('dash_add_one')
                 : context.tr('dash_add_many', args: {'n': _count}),
-            leadingIcon: Icons.group_add_outlined,
+            leadingIcon: LucideIcons400.userRoundPlus,
             onPressed: () => Navigator.of(context).pop(_count),
           ),
         ],

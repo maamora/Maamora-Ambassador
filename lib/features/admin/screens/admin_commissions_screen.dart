@@ -158,7 +158,7 @@ class _AdminCommissionsScreenState extends State<AdminCommissionsScreen> {
         children: [
           Text(
             context.tr('ad_comm_title'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               color: _onBackground,
@@ -219,7 +219,7 @@ class _SummaryChip extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: color,
@@ -227,7 +227,7 @@ class _SummaryChip extends StatelessWidget {
           ),
           Text(
             value,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 17,
               fontWeight: FontWeight.w800,
               color: color,
@@ -296,7 +296,7 @@ class _PayoutRow extends StatelessWidget {
             backgroundColor: MaamoraColors.border,
             child: Text(
               initials,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
                 color: _onSurfaceVariant,
@@ -311,7 +311,7 @@ class _PayoutRow extends StatelessWidget {
               children: [
                 Text(
                   ambassadorName,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: _onBackground,
@@ -319,7 +319,7 @@ class _PayoutRow extends StatelessWidget {
                 ),
                 Text(
                   details,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 12,
                     color: _onSurfaceVariant,
                   ),
@@ -327,7 +327,7 @@ class _PayoutRow extends StatelessWidget {
                 ),
                 Text(
                   formattedDate,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 11,
                     color: _onSurfaceVariant,
                   ),
@@ -342,7 +342,7 @@ class _PayoutRow extends StatelessWidget {
             children: [
               Text(
                 '${amount.toStringAsFixed(0)} DH',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: _primary,

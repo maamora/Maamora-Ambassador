@@ -1,4 +1,5 @@
 // features/onboarding/screens/register_screen.dart
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -358,7 +359,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           children: [
             const ExcludeSemantics(
               child: Icon(
-                Icons.lock_outline,
+                LucideIcons400.lock,
                 size: 16,
                 color: AppColors.onSurfaceVariant,
               ),
@@ -392,7 +393,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           ),
           child: Row(
             children: [
-              const Icon(Icons.check_circle, color: MaamoraColors.success),
+              const Icon(
+                LucideIcons400.circleCheck,
+                color: MaamoraColors.success,
+              ),
               const SizedBox(width: MaamoraSpacing.md),
               Expanded(
                 child: Text(
@@ -424,7 +428,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               child: _buildTextField(
                 controller: _codeController,
                 hint: context.tr('reg_code_hint'),
-                icon: Icons.card_giftcard_outlined,
+                icon: LucideIcons400.gift,
                 hasError: _codeError != null,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) {
@@ -481,7 +485,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             _buildTextField(
               controller: _nameController,
               hint: context.tr('reg_name_hint'),
-              icon: Icons.person_outline,
+              icon: LucideIcons400.user,
               keyboardType: TextInputType.name,
               textInputAction: TextInputAction.next,
               onChanged: (_) => setState(() {}),
@@ -496,7 +500,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             _buildTextField(
               controller: _cityController,
               hint: context.tr('reg_city_hint'),
-              icon: Icons.location_on_outlined,
+              icon: LucideIcons400.mapPin,
               textInputAction: TextInputAction.done,
               onChanged: (_) => setState(() {}),
             ),
@@ -661,7 +665,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           hint: Row(
             children: [
               const Icon(
-                Icons.credit_card_outlined,
+                LucideIcons400.creditCard,
                 color: AppColors.onSurfaceVariant,
                 size: 20,
               ),
@@ -679,7 +683,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             ],
           ),
           icon: const Icon(
-            Icons.keyboard_arrow_down,
+            LucideIcons400.chevronDown,
             color: AppColors.onSurfaceVariant,
           ),
           style: AppTheme.bodyMd.copyWith(color: AppColors.onSurface),
@@ -713,7 +717,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.check_circle, color: MaamoraColors.success),
+            const Icon(
+              LucideIcons400.circleCheck,
+              color: MaamoraColors.success,
+            ),
             const SizedBox(width: MaamoraSpacing.sm),
             Flexible(
               child: Text(
@@ -930,7 +937,7 @@ class _InlineFieldError extends StatelessWidget {
             child: Padding(
               padding: EdgeInsetsDirectional.only(top: 2),
               child: Icon(
-                Icons.error_outline_rounded,
+                LucideIcons400.circleAlert,
                 size: 16,
                 color: MaamoraColors.danger,
               ),

@@ -382,7 +382,7 @@ class _PodiumCardState extends State<_PodiumCard>
                   name.split(' ').first,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: _onBackground,
@@ -393,7 +393,7 @@ class _PodiumCardState extends State<_PodiumCard>
           ),
           Text(
             '$orders',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 15,
               fontWeight: FontWeight.w800,
               color: _primary,
@@ -439,7 +439,7 @@ class _PodiumCardState extends State<_PodiumCard>
                     city,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
                       color: _onSurfaceVariant,
@@ -549,7 +549,7 @@ class _Pill extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 13.5,
               fontWeight: FontWeight.w700,
               color: isActive ? MaamoraColors.onPrimary : _onSurfaceVariant,
@@ -632,7 +632,7 @@ class _RankRow extends StatelessWidget {
                     name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 14.5,
                       fontWeight: FontWeight.w700,
                       color: _onBackground,
@@ -652,7 +652,7 @@ class _RankRow extends StatelessWidget {
                           city,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w500,
                             color: _onSurfaceVariant,
@@ -675,7 +675,7 @@ class _RankRow extends StatelessWidget {
               children: [
                 CountUpText(
                   value: orders.toDouble(),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
                     color: _primary,
@@ -683,7 +683,7 @@ class _RankRow extends StatelessWidget {
                 ),
                 Text(
                   context.tr('lb_members'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w500,
                     color: _onSurfaceVariant,
@@ -728,7 +728,7 @@ class _RankChip extends StatelessWidget {
         ],
         Text(
           '$rank',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 13.5,
             fontWeight: FontWeight.w800,
             color: rank <= 3 ? medalColor : _onSurfaceVariant,
@@ -829,7 +829,7 @@ class _MyPinnedRowState extends State<_MyPinnedRow>
               alignment: Alignment.center,
               child: Text(
                 '${widget.myRank}',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: MaamoraColors.onPrimary,
@@ -886,7 +886,7 @@ class _MyPinnedRowState extends State<_MyPinnedRow>
                 children: [
                   Text(
                     context.tr('lb_you'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 15,
                       fontWeight: FontWeight.w800,
                       color: MaamoraColors.onPrimary,
@@ -904,7 +904,7 @@ class _MyPinnedRowState extends State<_MyPinnedRow>
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: MaamoraColors.onPrimary.withValues(
@@ -924,7 +924,7 @@ class _MyPinnedRowState extends State<_MyPinnedRow>
                       ] else ...[
                         Text(
                           'Tu es n°1 !',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                             color: MaamoraColors.onPrimary.withValues(
@@ -944,7 +944,7 @@ class _MyPinnedRowState extends State<_MyPinnedRow>
               children: [
                 CountUpText(
                   value: orders.toDouble(),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     color: MaamoraColors.onPrimary,
@@ -952,7 +952,7 @@ class _MyPinnedRowState extends State<_MyPinnedRow>
                 ),
                 Text(
                   context.tr('lb_members'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: MaamoraColors.onPrimary.withValues(alpha: 0.75),
@@ -991,7 +991,7 @@ class _Avatar extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         _initials(name),
-        style: GoogleFonts.cairo(
+        style: GoogleFonts.tajawal(
           fontSize: size > 56 ? 20 : 16,
           fontWeight: FontWeight.w800,
           color: _brownDark,

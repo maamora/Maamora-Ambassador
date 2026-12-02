@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/shared_app_bar.dart';
 import '../../../shared/widgets/design_kit.dart';
@@ -38,7 +39,7 @@ class PendingScreen extends ConsumerWidget {
             child: Column(
               children: [
                 const SizedBox(height: MaamoraSpacing.lg),
-                const _StatusEmblem(icon: Icons.hourglass_empty_rounded),
+                const _StatusEmblem(icon: LucideIcons400.hourglass),
                 const SizedBox(height: MaamoraSpacing.xl),
                 Text(
                   firstName.isEmpty
@@ -109,7 +110,7 @@ class PendingScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: MaamoraSpacing.lg),
                       _DetailRow(
-                        icon: Icons.person_outline,
+                        icon: LucideIcons400.user,
                         label: context.tr('status_full_name'),
                         value: profile?.fullName,
                       ),
@@ -118,7 +119,7 @@ class PendingScreen extends ConsumerWidget {
                         color: MaamoraColors.border,
                       ),
                       _DetailRow(
-                        icon: Icons.location_city_outlined,
+                        icon: LucideIcons400.building2,
                         label: context.tr('status_city'),
                         value: profile?.city,
                       ),
@@ -127,7 +128,7 @@ class PendingScreen extends ConsumerWidget {
                         color: MaamoraColors.border,
                       ),
                       _DetailRow(
-                        icon: Icons.account_balance_wallet_outlined,
+                        icon: LucideIcons400.wallet,
                         label: context.tr('status_payout'),
                         value: profile?.payoutMethod,
                       ),
@@ -220,7 +221,7 @@ class PausedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _StatusScreen(
-      icon: Icons.pause_circle_outline,
+      icon: LucideIcons400.circlePause,
       title: context.tr('status_paused_title'),
       message: context.tr('status_paused_sub'),
     );
@@ -234,7 +235,7 @@ class RejectedScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final authState = ref.watch(authProvider);
     return _StatusScreen(
-      icon: Icons.cancel_outlined,
+      icon: LucideIcons400.circleX,
       title: context.tr('status_refused_title'),
       message: authState.rejectionReason ?? context.tr('status_refused_sub'),
     );
@@ -247,7 +248,7 @@ class UnregisteredScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return _StatusScreen(
-      icon: Icons.no_accounts_outlined,
+      icon: LucideIcons400.userX,
       title: context.tr('status_not_found_title'),
       message: context.tr('status_not_found_sub'),
       action: MaamoraButton(

@@ -31,7 +31,7 @@ class LanguageToggle extends ConsumerWidget {
             ),
             child: Text(
               label,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
                 color: active

@@ -219,7 +219,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 Expanded(
                   child: Text(
                     _personalLink,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: MaamoraColors.textPrimary,
@@ -275,7 +275,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Expanded(
             child: Text(
               'Tu démarres au niveau Starter — 4% de commission. Réalise 6 commandes pour atteindre Bronze et débloquer 6%.',
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: MaamoraColors.textPrimary,

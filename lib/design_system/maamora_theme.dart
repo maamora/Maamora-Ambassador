@@ -68,48 +68,48 @@ class MaamoraTheme {
   // ── Typographic scale (used by re-styled screens) ──────────────────────────
 
   /// The single hero metric per screen: 48px+ bold.
-  static TextStyle heroMetric() => GoogleFonts.cairo(
+  static TextStyle heroMetric() => GoogleFonts.tajawal(
     fontSize: 50,
     fontWeight: FontWeight.w800,
     height: 1.05,
     color: Colors.white,
   );
 
-  static TextStyle heroMetricDark() => GoogleFonts.cairo(
+  static TextStyle heroMetricDark() => GoogleFonts.tajawal(
     fontSize: 50,
     fontWeight: FontWeight.w800,
     height: 1.05,
     color: MaamoraColors.textPrimary,
   );
 
-  static TextStyle screenTitle() => GoogleFonts.cairo(
+  static TextStyle screenTitle() => GoogleFonts.tajawal(
     fontSize: 26,
     fontWeight: FontWeight.w800,
     color: MaamoraColors.textPrimary,
     height: 1.15,
   );
 
-  static TextStyle support() => GoogleFonts.cairo(
+  static TextStyle support() => GoogleFonts.tajawal(
     fontSize: 13.5,
     fontWeight: FontWeight.w500,
     color: MaamoraColors.textSecondary,
     height: 1.5,
   );
 
-  static TextStyle sectionHeader() => GoogleFonts.cairo(
+  static TextStyle sectionHeader() => GoogleFonts.tajawal(
     fontSize: 16,
     fontWeight: FontWeight.w800,
     color: MaamoraColors.textPrimary,
   );
 
-  static TextStyle eyebrow() => GoogleFonts.cairo(
+  static TextStyle eyebrow() => GoogleFonts.tajawal(
     fontSize: 12,
     fontWeight: FontWeight.w700,
     letterSpacing: 0,
     color: MaamoraColors.textSecondary,
   );
 
-  static TextStyle metricValue() => GoogleFonts.cairo(
+  static TextStyle metricValue() => GoogleFonts.tajawal(
     fontSize: 17,
     fontWeight: FontWeight.w800,
     color: MaamoraColors.textPrimary,

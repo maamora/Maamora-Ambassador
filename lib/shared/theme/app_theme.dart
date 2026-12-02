@@ -17,15 +17,15 @@ class AppTheme {
       ),
       scaffoldBackgroundColor: AppColors.background,
     );
-    final cairo = GoogleFonts.cairoTextTheme(base.textTheme).apply(
+    final cairo = GoogleFonts.tajawalTextTheme(base.textTheme).apply(
       bodyColor: AppColors.onBackground,
       displayColor: AppColors.onBackground,
     );
     final r16 = BorderRadius.circular(16);
     OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide(color: c, width: w),
-        );
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: c, width: w),
+    );
 
     return base.copyWith(
       textTheme: cairo,
@@ -43,7 +43,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         foregroundColor: AppColors.secondary,
-        titleTextStyle: GoogleFonts.cairo(
+        titleTextStyle: GoogleFonts.tajawal(
           fontSize: 18,
           fontWeight: FontWeight.w800,
           color: AppColors.secondary,
@@ -63,8 +63,10 @@ class AppTheme {
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(54),
           shape: RoundedRectangleBorder(borderRadius: r16),
-          textStyle:
-              GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w800),
+          textStyle: GoogleFonts.tajawal(
+            fontSize: 15,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -74,21 +76,28 @@ class AppTheme {
           minimumSize: const Size.fromHeight(54),
           side: const BorderSide(color: AppColors.outlineVariant),
           shape: RoundedRectangleBorder(borderRadius: r16),
-          textStyle:
-              GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.tajawal(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: AppColors.primary,
-          textStyle:
-              GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.tajawal(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.secondary,
-        contentTextStyle: GoogleFonts.cairo(color: Colors.white, fontSize: 14),
+        contentTextStyle: GoogleFonts.tajawal(
+          color: Colors.white,
+          fontSize: 14,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       bottomSheetTheme: const BottomSheetThemeData(

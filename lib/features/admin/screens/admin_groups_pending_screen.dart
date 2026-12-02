@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/design/app_motion.dart';
 import '../../../shared/widgets/design_kit.dart';
@@ -35,11 +36,11 @@ extension _GroupFilterLabel on _GroupFilter {
   IconData get icon {
     switch (this) {
       case _GroupFilter.enCours:
-        return Icons.timelapse_rounded;
+        return LucideIcons400.hourglass;
       case _GroupFilter.enAttente:
-        return Icons.pending_actions_rounded;
+        return LucideIcons400.clipboardList;
       case _GroupFilter.traites:
-        return Icons.check_circle_rounded;
+        return LucideIcons400.circleCheck;
     }
   }
 }
@@ -113,7 +114,7 @@ class _AdminGroupsPendingScreenState
                       children: [
                         Text(
                           context.tr('ad_groups_title'),
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 24,
                             fontWeight: FontWeight.w800,
                             color: _onBackground,
@@ -124,7 +125,7 @@ class _AdminGroupsPendingScreenState
                             '${context.tr('ad_in_progress_n', args: {'n': '$countEnCours'})} · '
                             '${context.tr('ad_pending_n', args: {'n': '$countEnAttente'})} · '
                             '${context.tr('ad_done_n', args: {'n': '$countTraites'})}',
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 13,
                               color: _onSurfaceVariant,
                             ),
@@ -134,7 +135,7 @@ class _AdminGroupsPendingScreenState
                   ),
                   IconButton(
                     onPressed: notifier.fetchGroups,
-                    icon: const Icon(Icons.refresh_rounded, color: _primary),
+                    icon: const Icon(LucideIcons400.refreshCw, color: _primary),
                     tooltip: context.tr('common_refresh'),
                   ),
                 ],
@@ -224,7 +225,7 @@ class _AdminGroupsPendingScreenState
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(
-              Icons.wifi_off_rounded,
+              LucideIcons400.wifiOff,
               size: 48,
               color: _onSurfaceVariant,
             ),
@@ -232,12 +233,15 @@ class _AdminGroupsPendingScreenState
             Text(
               context.tr('ad_groups_load_err'),
               textAlign: TextAlign.center,
-              style: GoogleFonts.cairo(fontSize: 14, color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(
+                fontSize: 14,
+                color: _onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
               onPressed: onRetry,
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(LucideIcons400.refreshCw),
               label: Text(context.tr('common_retry')),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _primary,
@@ -258,7 +262,7 @@ class _AdminGroupsPendingScreenState
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(
-              Icons.inventory_2_outlined,
+              LucideIcons400.package,
               size: 48,
               color: _onSurfaceVariant,
             ),
@@ -266,7 +270,10 @@ class _AdminGroupsPendingScreenState
             Text(
               context.tr('ad_groups_cat_empty'),
               textAlign: TextAlign.center,
-              style: GoogleFonts.cairo(fontSize: 14, color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(
+                fontSize: 14,
+                color: _onSurfaceVariant,
+              ),
             ),
           ],
         ),
@@ -287,11 +294,11 @@ class _AdminGroupsPendingScreenState
         builder: (_) => AlertDialog(
           title: Text(
             context.tr('ad_assign_commission'),
-            style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+            style: GoogleFonts.tajawal(fontWeight: FontWeight.w700),
           ),
           content: Text(
             context.tr('ad_assign_confirm', args: {'name': group.productName}),
-            style: GoogleFonts.cairo(fontSize: 14),
+            style: GoogleFonts.tajawal(fontSize: 14),
           ),
           actions: [
             TextButton(
@@ -379,7 +386,7 @@ class _FilterChip extends StatelessWidget {
             ],
             Text(
               label,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: isActive ? MaamoraColors.onPrimary : _onSurfaceVariant,
@@ -396,7 +403,7 @@ class _FilterChip extends StatelessWidget {
               ),
               child: Text(
                 '$count',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   color: isActive ? MaamoraColors.onPrimary : activeColor,
@@ -448,7 +455,7 @@ class _GroupCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   group.productName,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: _onBackground,
@@ -465,7 +472,7 @@ class _GroupCard extends StatelessWidget {
                   width: 60,
                   center: Text(
                     '${group.membersCount}/${group.seatsTotal}',
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
                       color: MaamoraColors.textPrimary,
@@ -474,38 +481,38 @@ class _GroupCard extends StatelessWidget {
                   ),
                 )
               else
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: isFull ? _orangeLight : MaamoraColors.surfaceLow,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isFull ? MaamoraColors.warningEdge : _cardBorder,
-                    width: 1,
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: isFull ? _orangeLight : MaamoraColors.surfaceLow,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: isFull ? MaamoraColors.warningEdge : _cardBorder,
+                      width: 1,
+                    ),
+                  ),
+                  child: Text(
+                    isFull
+                        ? context.tr(
+                            'ad_full_short',
+                            args: {
+                              'a': '${group.membersCount}',
+                              'b': '${group.seatsTotal}',
+                            },
+                          )
+                        : '${group.membersCount}/${group.seatsTotal}',
+                    style: GoogleFonts.tajawal(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: isFull
+                          ? MaamoraColors.warningDeep
+                          : _onSurfaceVariant,
+                    ),
                   ),
                 ),
-                child: Text(
-                  isFull
-                      ? context.tr(
-                          'ad_full_short',
-                          args: {
-                            'a': '${group.membersCount}',
-                            'b': '${group.seatsTotal}',
-                          },
-                        )
-                      : '${group.membersCount}/${group.seatsTotal}',
-                  style: GoogleFonts.cairo(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: isFull
-                        ? MaamoraColors.warningDeep
-                        : _onSurfaceVariant,
-                  ),
-                ),
-              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -514,7 +521,7 @@ class _GroupCard extends StatelessWidget {
           Row(
             children: [
               const Icon(
-                Icons.person_outline,
+                LucideIcons400.user,
                 size: 14,
                 color: _onSurfaceVariant,
               ),
@@ -525,7 +532,7 @@ class _GroupCard extends StatelessWidget {
                     'ad_ambassador_label',
                     args: {'name': group.ambassadorName},
                   ),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 13,
                     color: _onSurfaceVariant,
                   ),
@@ -535,7 +542,7 @@ class _GroupCard extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               const Icon(
-                Icons.access_time_rounded,
+                LucideIcons400.clock,
                 size: 14,
                 color: _onSurfaceVariant,
               ),
@@ -543,7 +550,7 @@ class _GroupCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   group.completedAt,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 13,
                     color: _onSurfaceVariant,
                   ),
@@ -558,7 +565,7 @@ class _GroupCard extends StatelessWidget {
               'ad_price_per',
               args: {'n': group.pricePerPerson.toStringAsFixed(0)},
             ),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: _primary,
@@ -584,14 +591,14 @@ class _GroupCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Icons.check_circle_rounded,
+                          LucideIcons400.circleCheck,
                           size: 16,
                           color: MaamoraColors.disabledBorder,
                         ),
                         const SizedBox(width: 8),
                         Text(
                           context.tr('ad_comm_paid'),
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
                             color: MaamoraColors.disabledBorder,
@@ -618,7 +625,7 @@ class _GroupCard extends StatelessWidget {
                     ),
                     child: Text(
                       context.tr('ad_assign_commission'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                       ),
@@ -638,14 +645,14 @@ class _GroupCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Icons.lock_outline_rounded,
+                          LucideIcons400.lock,
                           size: 14,
                           color: MaamoraColors.textFaint,
                         ),
                         const SizedBox(width: 8),
                         Text(
                           context.tr('ad_group_incomplete'),
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: MaamoraColors.textFaint,

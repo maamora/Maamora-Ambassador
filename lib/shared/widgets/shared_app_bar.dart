@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -108,7 +109,7 @@ class SharedAppBar extends ConsumerWidget implements PreferredSizeWidget {
                           onTap: () => context.go(AppRoutes.dashboard),
                           child: Text(
                             'Maamora',
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 26,
                               fontWeight: FontWeight.w800,
                               color: AppColors.primary,
@@ -157,7 +158,7 @@ class SharedAppBar extends ConsumerWidget implements PreferredSizeWidget {
                           pageTitle!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 17,
                             fontWeight: FontWeight.w800,
                             color: AppColors.secondary,
@@ -196,7 +197,7 @@ class _LanguageMenu extends ConsumerWidget {
             width: 28,
             child: Text(
               short,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
                 color: selected ? AppColors.primary : AppColors.secondary,
@@ -206,7 +207,7 @@ class _LanguageMenu extends ConsumerWidget {
           Expanded(
             child: Text(
               label,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 14,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: AppColors.secondary,
@@ -214,7 +215,11 @@ class _LanguageMenu extends ConsumerWidget {
             ),
           ),
           if (selected)
-            const Icon(Icons.check_rounded, size: 18, color: AppColors.primary),
+            const Icon(
+              LucideIcons400.check,
+              size: 18,
+              color: AppColors.primary,
+            ),
         ],
       ),
     );
@@ -248,11 +253,15 @@ class _LanguageMenu extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.language, size: 16, color: AppColors.secondary),
+            const Icon(
+              LucideIcons400.globe,
+              size: 16,
+              color: AppColors.secondary,
+            ),
             const SizedBox(width: 8),
             Text(
               current.toUpperCase(),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: AppColors.secondary,
@@ -260,7 +269,7 @@ class _LanguageMenu extends ConsumerWidget {
             ),
             const SizedBox(width: 4),
             const Icon(
-              Icons.keyboard_arrow_down_rounded,
+              LucideIcons400.chevronDown,
               size: 18,
               color: AppColors.onSurfaceVariant,
             ),
@@ -325,7 +334,7 @@ class _ProfileChip extends StatelessWidget {
                     : (initial.isNotEmpty
                           ? Text(
                               initial,
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.tajawal(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
                                 color: MaamoraColors.onPrimary,
@@ -333,7 +342,7 @@ class _ProfileChip extends StatelessWidget {
                               ),
                             )
                           : const Icon(
-                              Icons.person_outline,
+                              LucideIcons400.user,
                               size: 20,
                               color: MaamoraColors.onPrimary,
                             )),
@@ -346,7 +355,7 @@ class _ProfileChip extends StatelessWidget {
                     name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.secondary,
