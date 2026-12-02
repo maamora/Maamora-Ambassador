@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 
 import '../../../design_system/components/maamora_arc_gauge.dart';
@@ -308,7 +309,7 @@ class _AddMemberButton extends StatelessWidget {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(
-                        Icons.group_add_outlined,
+                        LucideIcons400.userRoundPlus,
                         size: AppIconSize.md,
                         color: AppColors.primaryText,
                       ),

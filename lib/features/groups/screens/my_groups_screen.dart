@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/design/app_motion.dart';
 import '../../../shared/widgets/shared_app_bar.dart';
@@ -58,7 +59,10 @@ class MyGroupsScreen extends ConsumerWidget {
                   ),
                   IconButton(
                     tooltip: context.tr('common_refresh'),
-                    icon: const Icon(Icons.refresh, color: _onSurfaceVariant),
+                    icon: const Icon(
+                      LucideIcons400.refreshCw,
+                      color: _onSurfaceVariant,
+                    ),
                     onPressed: () =>
                         ref.read(myGroupsProvider.notifier).refresh(),
                   ),
@@ -205,13 +209,13 @@ class _GroupOrderCard extends StatelessWidget {
                         excludeFromSemantics: true,
                         errorBuilder: (context, error, stackTrace) =>
                             const Icon(
-                              Icons.image_not_supported_outlined,
+                              LucideIcons400.imageOff,
                               size: 24,
                               color: _outlineVariant,
                             ),
                       )
                     : const Icon(
-                        Icons.image_not_supported_outlined,
+                        LucideIcons400.imageOff,
                         size: 24,
                         color: _outlineVariant,
                       ),
@@ -224,7 +228,7 @@ class _GroupOrderCard extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
                       color: _onBackground,
@@ -237,7 +241,7 @@ class _GroupOrderCard extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(
-                        Icons.people_alt_outlined,
+                        LucideIcons400.users,
                         size: 14,
                         color: _onSurfaceVariant,
                       ),
@@ -250,7 +254,7 @@ class _GroupOrderCard extends StatelessWidget {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                             color: _onSurfaceVariant,
@@ -279,8 +283,8 @@ class _GroupOrderCard extends StatelessWidget {
                 children: [
                   Icon(
                     isConfirmed
-                        ? Icons.check_circle_rounded
-                        : Icons.schedule_rounded,
+                        ? LucideIcons400.circleCheck
+                        : LucideIcons400.clock,
                     size: 12,
                     color: isConfirmed
                         ? MaamoraColors.successOn
@@ -291,7 +295,7 @@ class _GroupOrderCard extends StatelessWidget {
                     isConfirmed
                         ? context.tr('groups_confirmed')
                         : context.tr('groups_pending'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: isConfirmed

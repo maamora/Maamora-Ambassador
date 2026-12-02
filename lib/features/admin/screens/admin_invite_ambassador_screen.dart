@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/design_kit.dart';
 import 'package:flutter/services.dart';
@@ -258,7 +259,7 @@ class _AdminInviteAmbassadorScreenState
       children: [
         Text(
           context.tr('ad_invite'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 24,
             fontWeight: FontWeight.w800,
             color: _onBackground,
@@ -267,7 +268,7 @@ class _AdminInviteAmbassadorScreenState
         const SizedBox(height: 4),
         Text(
           context.tr('ad_inv_sub'),
-          style: GoogleFonts.cairo(fontSize: 13, color: _onSurfaceVariant),
+          style: GoogleFonts.tajawal(fontSize: 13, color: _onSurfaceVariant),
         ),
       ],
     );
@@ -287,7 +288,7 @@ class _AdminInviteAmbassadorScreenState
           // Ville (optionnel, visuel uniquement — non envoyé en DB)
           Text(
             context.tr('ad_city_lbl'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: _onBackground,
@@ -298,7 +299,7 @@ class _AdminInviteAmbassadorScreenState
             controller: _cityController,
             decoration: InputDecoration(
               hintText: context.tr('ad_city_hint'),
-              hintStyle: GoogleFonts.cairo(color: _onSurfaceVariant),
+              hintStyle: GoogleFonts.tajawal(color: _onSurfaceVariant),
               filled: true,
               fillColor: MaamoraColors.creamIntense,
               border: OutlineInputBorder(
@@ -310,19 +311,19 @@ class _AdminInviteAmbassadorScreenState
                 vertical: 12,
               ),
             ),
-            style: GoogleFonts.cairo(fontSize: 14, color: _onBackground),
+            style: GoogleFonts.tajawal(fontSize: 14, color: _onBackground),
           ),
           const SizedBox(height: 4),
           Text(
             context.tr('ad_note_local'),
-            style: GoogleFonts.cairo(fontSize: 11, color: _onSurfaceVariant),
+            style: GoogleFonts.tajawal(fontSize: 11, color: _onSurfaceVariant),
           ),
           const SizedBox(height: 16),
 
           // Date d'expiration (optionnel)
           Text(
             context.tr('ad_expiry_lbl'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: _onBackground,
@@ -345,7 +346,7 @@ class _AdminInviteAmbassadorScreenState
                       _selectedExpiry != null
                           ? '${_selectedExpiry!.day}/${_selectedExpiry!.month}/${_selectedExpiry!.year}'
                           : context.tr('ad_pick_date'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 14,
                         color: _selectedExpiry != null
                             ? _onBackground
@@ -354,7 +355,7 @@ class _AdminInviteAmbassadorScreenState
                     ),
                   ),
                   const Icon(
-                    Icons.calendar_today_rounded,
+                    LucideIcons400.calendar,
                     size: 18,
                     color: _onSurfaceVariant,
                   ),
@@ -382,12 +383,16 @@ class _AdminInviteAmbassadorScreenState
                   strokeWidth: 2,
                 ),
               )
-            : const Icon(Icons.link, color: MaamoraColors.onPrimary, size: 20),
+            : const Icon(
+                LucideIcons400.link,
+                color: MaamoraColors.onPrimary,
+                size: 20,
+              ),
         label: Text(
           _isGenerating
               ? context.tr('ad_generating')
               : context.tr('ad_gen_btn'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 16,
             fontWeight: FontWeight.w700,
             color: MaamoraColors.onPrimary,
@@ -418,12 +423,12 @@ class _AdminInviteAmbassadorScreenState
         children: [
           Row(
             children: [
-              const Icon(Icons.check_circle_rounded, color: _primary, size: 18),
+              const Icon(LucideIcons400.circleCheck, color: _primary, size: 18),
               const SizedBox(width: MaamoraSpacing.sm),
               Flexible(
                 child: Text(
                   context.tr('ad_code_generated'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     color: MaamoraColors.primaryText,
@@ -447,7 +452,7 @@ class _AdminInviteAmbassadorScreenState
               children: [
                 Text(
                   _generatedCode ?? '',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     color: _primary,
@@ -464,7 +469,7 @@ class _AdminInviteAmbassadorScreenState
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(
-                      Icons.content_copy_outlined,
+                      LucideIcons400.copy,
                       color: _primary,
                       size: 18,
                     ),
@@ -487,7 +492,7 @@ class _AdminInviteAmbassadorScreenState
                 Expanded(
                   child: Text(
                     _generatedLink,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       color: _onSurfaceVariant,
                     ),
@@ -499,7 +504,7 @@ class _AdminInviteAmbassadorScreenState
                   label: context.tr('common_copy'),
                   onPressed: _copyLink,
                   child: const Icon(
-                    Icons.content_copy_outlined,
+                    LucideIcons400.copy,
                     color: _onSurfaceVariant,
                     size: 16,
                   ),
@@ -513,7 +518,7 @@ class _AdminInviteAmbassadorScreenState
             children: [
               Expanded(
                 child: _ActionButton(
-                  icon: Icons.copy_all_rounded,
+                  icon: LucideIcons400.copy,
                   label: context.tr('ad_copy_code'),
                   onTap: _copyCode,
                   outlined: true,
@@ -522,7 +527,7 @@ class _AdminInviteAmbassadorScreenState
               const SizedBox(width: 12),
               Expanded(
                 child: _ActionButton(
-                  icon: Icons.send_rounded,
+                  icon: LucideIcons400.send,
                   label: context.tr('common_share'),
                   onTap: _shareWhatsApp,
                   color: _whatsappGreen,
@@ -544,7 +549,7 @@ class _AdminInviteAmbassadorScreenState
             Expanded(
               child: Text(
                 context.tr('ad_inv_sent'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                   color: _onBackground,
@@ -556,7 +561,7 @@ class _AdminInviteAmbassadorScreenState
                 label: context.tr('common_refresh'),
                 onPressed: _fetchInvites,
                 child: const Icon(
-                  Icons.refresh_rounded,
+                  LucideIcons400.refreshCw,
                   size: 20,
                   color: _onSurfaceVariant,
                 ),
@@ -567,7 +572,7 @@ class _AdminInviteAmbassadorScreenState
         if (!_isLoadingInvites && _invitesError == null)
           Text(
             context.tr('ad_inv_count', args: {'n': '${_invites.length}'}),
-            style: GoogleFonts.cairo(fontSize: 12, color: _onSurfaceVariant),
+            style: GoogleFonts.tajawal(fontSize: 12, color: _onSurfaceVariant),
           ),
         const SizedBox(height: 12),
         if (_isLoadingInvites)
@@ -576,7 +581,7 @@ class _AdminInviteAmbassadorScreenState
           MaamoraErrorState(title: _invitesError!, onRetry: _fetchInvites)
         else if (_invites.isEmpty)
           MaamoraEmptyState(
-            icon: Icons.mail_outline_rounded,
+            icon: LucideIcons400.mail,
             title: context.tr('ad_inv_empty'),
           )
         else
@@ -620,7 +625,7 @@ class _ActionButton extends StatelessWidget {
         icon: Icon(icon, size: 16),
         label: Text(
           label,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: GoogleFonts.tajawal(fontWeight: FontWeight.w700),
         ),
         style: OutlinedButton.styleFrom(
           foregroundColor: resolvedColor,
@@ -637,7 +642,7 @@ class _ActionButton extends StatelessWidget {
       icon: Icon(icon, color: MaamoraColors.onPrimary, size: 16),
       label: Text(
         label,
-        style: GoogleFonts.cairo(
+        style: GoogleFonts.tajawal(
           fontWeight: FontWeight.w700,
           color: MaamoraColors.onPrimary,
         ),
@@ -719,7 +724,7 @@ class _InviteCodeRow extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             textDirection: TextDirection.ltr,
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: MaamoraColors.primaryText,
@@ -730,7 +735,7 @@ class _InviteCodeRow extends StatelessWidget {
                         const SizedBox(width: MaamoraSpacing.sm),
                         const ExcludeSemantics(
                           child: Icon(
-                            Icons.content_copy_outlined,
+                            LucideIcons400.copy,
                             size: 14,
                             color: _onSurfaceVariant,
                           ),
@@ -743,7 +748,7 @@ class _InviteCodeRow extends StatelessWidget {
                         'ad_created_date',
                         args: {'date': _formatDate(context, invite.createdAt)},
                       ),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 11,
                         color: _onSurfaceVariant,
                       ),
@@ -757,7 +762,7 @@ class _InviteCodeRow extends StatelessWidget {
                                 '${invite.expiresAt!.day}/${invite.expiresAt!.month}/${invite.expiresAt!.year}',
                           },
                         ),
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 11,
                           color: _onSurfaceVariant,
                         ),
@@ -765,7 +770,7 @@ class _InviteCodeRow extends StatelessWidget {
                     else
                       Text(
                         context.tr('ad_no_expiry'),
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 11,
                           color: _onSurfaceVariant,
                         ),

@@ -145,7 +145,7 @@ class RulesScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   requirement,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: MaamoraColors.textSecondary,
@@ -160,7 +160,7 @@ class RulesScreen extends StatelessWidget {
             children: [
               Text(
                 commission,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: MaamoraColors.primary,
@@ -168,7 +168,7 @@ class RulesScreen extends StatelessWidget {
               ),
               Text(
                 context.tr('rules_commission'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                   color: MaamoraColors.textFaint,

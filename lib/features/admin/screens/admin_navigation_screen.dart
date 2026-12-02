@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -327,7 +328,7 @@ class _SubTabChip extends StatelessWidget {
             children: [
               Text(
                 label,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: isActive ? MaamoraColors.onPrimary : _onSurfaceVariant,
@@ -385,27 +386,27 @@ class _AdminBottomNavBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _AdminNavItem(
-                icon: Icons.grid_view_rounded,
+                icon: LucideIcons400.layoutGrid,
                 label: context.tr('ad_nav_apps'),
                 isActive: currentIndex == 0,
                 onTap: () => onTap(0),
               ),
               _AdminNavItem(
-                icon: Icons.people_rounded,
+                icon: LucideIcons400.users,
                 label: context.tr('ad_nav_amb'),
                 isActive: currentIndex == 1,
                 badge: pendingAmbassadors,
                 onTap: () => onTap(1),
               ),
               _AdminNavItem(
-                icon: Icons.inventory_2_outlined,
+                icon: LucideIcons400.package,
                 label: context.tr('ad_nav_groups'),
                 isActive: currentIndex == 2,
                 badge: pendingGroups,
                 onTap: () => onTap(2),
               ),
               _AdminNavItem(
-                icon: Icons.account_balance_wallet_outlined,
+                icon: LucideIcons400.wallet,
                 label: context.tr('ad_nav_fin'),
                 isActive: currentIndex == 3,
                 onTap: () => onTap(3),
@@ -472,7 +473,7 @@ class _AdminNavItem extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     // Small active label → AA orange companion.
                     color: isActive
                         ? MaamoraColors.primaryText
@@ -510,7 +511,7 @@ class _CountBadge extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         '$count',
-        style: GoogleFonts.cairo(
+        style: GoogleFonts.tajawal(
           fontSize: 10,
           height: 1.2,
           fontWeight: FontWeight.w800,

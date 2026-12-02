@@ -87,7 +87,7 @@ class _MaamoraSplashScreenState extends State<MaamoraSplashScreen>
               const SizedBox(height: 24),
               Text(
                 'Maamora',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 30,
                   fontWeight: FontWeight.w800,
                   color: MaamoraColors.primary,

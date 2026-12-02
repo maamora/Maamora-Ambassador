@@ -91,7 +91,7 @@ class _CreateGroupScreenState extends ConsumerState<CreateGroupScreen> {
             children: [
               Text(
                 context.tr('cg_details'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.onSurface,

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/shared_app_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -26,11 +27,29 @@ class CommunityScreen extends StatelessWidget {
               const SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(child: StatBox(value: '47', label: context.tr('community_stat_neighbors'), icon: Icons.groups_outlined)),
+                  Expanded(
+                    child: StatBox(
+                      value: '47',
+                      label: context.tr('community_stat_neighbors'),
+                      icon: LucideIcons400.users,
+                    ),
+                  ),
                   const SizedBox(width: 10),
-                  Expanded(child: StatBox(value: '12', label: context.tr('community_stat_active'), icon: Icons.bolt_outlined)),
+                  Expanded(
+                    child: StatBox(
+                      value: '12',
+                      label: context.tr('community_stat_active'),
+                      icon: LucideIcons400.zap,
+                    ),
+                  ),
                   const SizedBox(width: 10),
-                  Expanded(child: StatBox(value: '89%', label: context.tr('community_retention'), icon: Icons.favorite_outline)),
+                  Expanded(
+                    child: StatBox(
+                      value: '89%',
+                      label: context.tr('community_retention'),
+                      icon: LucideIcons400.heart,
+                    ),
+                  ),
                 ],
               ),
               const SizedBox(height: 20),
@@ -53,35 +72,37 @@ class CommunityScreen extends StatelessWidget {
                     _MemberRow(
                       name: 'Hiba B.',
                       isActive: true,
-                      details: context.tr('community_details', args: {
-                        'when': context.tr('time_2w'),
-                        'n': '4',
-                      }),
+                      details: context.tr(
+                        'community_details',
+                        args: {'when': context.tr('time_2w'), 'n': '4'},
+                      ),
                       action: 'message',
                     ),
                     _MemberRow(
                       name: 'Soufiane M.',
                       isActive: false,
-                      details: context.tr('community_details', args: {
-                        'when': context.tr('time_5d'),
-                        'n': '2',
-                      }),
+                      details: context.tr(
+                        'community_details',
+                        args: {'when': context.tr('time_5d'), 'n': '2'},
+                      ),
                       action: 'message',
                     ),
                     _MemberRow(
                       name: 'Amal K.',
                       isActive: true,
-                      details: context.tr('community_details', args: {
-                        'when': context.tr('time_1mo'),
-                        'n': '7',
-                      }),
+                      details: context.tr(
+                        'community_details',
+                        args: {'when': context.tr('time_1mo'), 'n': '7'},
+                      ),
                       action: 'message',
                     ),
                     _MemberRow(
                       name: 'Karim T.',
                       isActive: false,
-                      details: context.tr('community_details_one',
-                          args: {'when': context.tr('time_3d')}),
+                      details: context.tr(
+                        'community_details_one',
+                        args: {'when': context.tr('time_3d')},
+                      ),
                       action: 'message',
                     ),
                     _MemberRow(
@@ -103,24 +124,26 @@ class CommunityScreen extends StatelessWidget {
   }
 
   Widget _chip(String label, bool active) => Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: active ? AppColors.secondary : Colors.white,
-            borderRadius: BorderRadius.circular(999),
-            border: Border.all(color: active ? AppColors.secondary : AppColors.cardBorder),
-          ),
-          child: Text(
-            label,
-            style: GoogleFonts.cairo(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-              color: active ? Colors.white : AppColors.onSurfaceVariant,
-            ),
-          ),
+    padding: const EdgeInsetsDirectional.only(end: 8),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: active ? AppColors.secondary : Colors.white,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(
+          color: active ? AppColors.secondary : AppColors.cardBorder,
         ),
-      );
+      ),
+      child: Text(
+        label,
+        style: GoogleFonts.tajawal(
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+          color: active ? Colors.white : AppColors.onSurfaceVariant,
+        ),
+      ),
+    ),
+  );
 }
 
 class _MemberRow extends StatelessWidget {
@@ -150,10 +173,16 @@ class _MemberRow extends StatelessWidget {
               width: 42,
               height: 42,
               decoration: BoxDecoration(
-                color: isPale ? MaamoraColors.primarySoft : MaamoraColors.primarySoft,
+                color: isPale
+                    ? MaamoraColors.primarySoft
+                    : MaamoraColors.primarySoft,
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.person_outline, color: AppColors.primary, size: 20),
+              child: Icon(
+                LucideIcons400.user,
+                color: AppColors.primary,
+                size: 20,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -162,12 +191,30 @@ class _MemberRow extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text(name, style: GoogleFonts.cairo(fontSize: 14.5, fontWeight: FontWeight.w800, color: AppColors.secondary)),
-                      if (isActive) const Padding(padding: EdgeInsetsDirectional.only(start: 6), child: Text('🔥', style: TextStyle(fontSize: 13))),
+                      Text(
+                        name,
+                        style: GoogleFonts.tajawal(
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.secondary,
+                        ),
+                      ),
+                      if (isActive)
+                        const Padding(
+                          padding: EdgeInsetsDirectional.only(start: 6),
+                          child: Text('🔥', style: TextStyle(fontSize: 13)),
+                        ),
                     ],
                   ),
                   const SizedBox(height: 3),
-                  Text(details, style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.onSurfaceVariant)),
+                  Text(
+                    details,
+                    style: GoogleFonts.tajawal(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -176,11 +223,21 @@ class _MemberRow extends StatelessWidget {
               decoration: BoxDecoration(
                 color: nudge ? MaamoraColors.primarySoft : Colors.white,
                 borderRadius: BorderRadius.circular(999),
-                border: Border.all(color: nudge ? AppColors.primary.withValues(alpha: 0.35) : AppColors.cardBorder),
+                border: Border.all(
+                  color: nudge
+                      ? AppColors.primary.withValues(alpha: 0.35)
+                      : AppColors.cardBorder,
+                ),
               ),
               child: Text(
-                nudge ? context.tr('community_nudge') : context.tr('community_message'),
-                style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.w700, color: nudge ? AppColors.primary : AppColors.secondary),
+                nudge
+                    ? context.tr('community_nudge')
+                    : context.tr('community_message'),
+                style: GoogleFonts.tajawal(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: nudge ? AppColors.primary : AppColors.secondary,
+                ),
               ),
             ),
           ],

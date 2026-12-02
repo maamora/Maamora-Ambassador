@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +12,7 @@ import '../../../shared/navigation/app_routes.dart';
 import '../../../shared/theme/app_colors.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/design_kit.dart';
+import '../../../shared/widgets/animated_number.dart';
 import '../../../design_system/design_system.dart';
 import '../../../shared/widgets/responsive.dart';
 import '../../groups/providers/my_groups_provider.dart';
@@ -96,18 +98,18 @@ class _DashboardContent extends ConsumerWidget {
 
     // Each block gets an entrance index: the stagger is what makes the page
     // feel alive instead of popping in all at once.
-    final greeting = _Greeting(ambassador: ambassador).enter(context, index: 0);
-    final hero = const _EarningsHero().enter(context, index: 1);
-    final stats = _StatsRow(
+    // app-design « معاً » hero: greeting, total earned and the three key
+    // numbers on one navy panel.
+    final hero = _CommunityHero(
       ambassador: ambassador,
       groupsCount: groupsAsync.value?.length ?? 0,
-    ).enter(context, index: 2);
+    ).enter(context, index: 0);
     final level = LevelProgressCard(
       ambassador: ambassador,
     ).enter(context, index: 3);
     final cta = AppButton(
       label: context.tr('dash_new_group'),
-      leadingIcon: Icons.add_rounded,
+      leadingIcon: LucideIcons400.plus,
       onPressed: () => context.push(AppRoutes.createGroup),
     ).enter(context, index: 4);
     final groups = _GroupsSection(
@@ -136,15 +138,7 @@ class _DashboardContent extends ConsumerWidget {
                         flex: 5,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            greeting,
-                            gap,
-                            hero,
-                            gap,
-                            stats,
-                            gap,
-                            level,
-                          ],
+                          children: [hero, gap, level],
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xl),
@@ -165,11 +159,7 @@ class _DashboardContent extends ConsumerWidget {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    greeting,
-                    gap,
                     hero,
-                    gap,
-                    stats,
                     gap,
                     level,
                     gap,
@@ -189,132 +179,9 @@ class _DashboardContent extends ConsumerWidget {
 
 // ── Header ──────────────────────────────────────────────────────────────────
 
-class _Greeting extends StatelessWidget {
-  const _Greeting({required this.ambassador});
-
-  final Ambassador ambassador;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.text;
-    final name = ambassador.fullName.trim().split(' ').first;
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.tr('dash_greeting', args: {'name': name}),
-                style: t.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  height: 1.2,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                context.tr('dash_subtitle'),
-                style: t.bodySmall?.copyWith(
-                  color: AppColors.textMuted,
-                  height: 1.4,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: AppSpacing.md),
-        LevelBadge(level: ambassador.level),
-      ],
-    );
-  }
-}
-
 // ── Earnings hero (wallet balance) ──────────────────────────────────────────
 
-class _EarningsHero extends ConsumerWidget {
-  const _EarningsHero();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final balance = ref.watch(walletBalanceProvider);
-    final label = context.tr('dash_total_earned');
-    final unit = context.tr('dash_unit_dh');
-    const icon = Icon(
-      Icons.account_balance_wallet_outlined,
-      color: MaamoraColors.onPrimary,
-      size: AppIconSize.lg,
-    );
-
-    return balance.when(
-      data: (value) => GradientHeroCard(
-        label: label,
-        amount: value,
-        unit: unit,
-        caption: context.tr('dash_paid_friday'),
-        trailing: icon,
-      ),
-      loading: () => const AppSkeleton(
-        width: double.infinity,
-        height: 132,
-        radius: AppRadius.xl,
-      ),
-      error: (_, _) => GradientHeroCard(
-        label: label,
-        value: '—',
-        caption: context.tr('dash_balance_error'),
-        trailing: icon,
-      ),
-    );
-  }
-}
-
 // ── Stats ───────────────────────────────────────────────────────────────────
-
-class _StatsRow extends StatelessWidget {
-  const _StatsRow({required this.ambassador, required this.groupsCount});
-
-  final Ambassador ambassador;
-  final int groupsCount;
-
-  @override
-  Widget build(BuildContext context) {
-    // IntrinsicHeight: the row lives inside the dashboard's vertical
-    // SingleChildScrollView (unbounded), where CrossAxisAlignment.stretch
-    // alone would hand children an infinite height.
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: StatBox(
-              value: '$groupsCount',
-              label: context.tr('dash_groups'),
-              icon: Icons.groups_outlined,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: StatBox(
-              value: '${ambassador.totalValidatedMembers}',
-              label: context.tr('dash_referrals'),
-              icon: Icons.link,
-            ),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: StatBox(
-              value: ambassador.level.trLabel(context),
-              label: context.tr('dash_level'),
-              icon: Icons.military_tech_outlined,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 // ── Groups ──────────────────────────────────────────────────────────────────
 
@@ -346,7 +213,7 @@ class _GroupsSection extends ConsumerWidget {
                 .toList();
             if (active.isEmpty) {
               return EmptyState(
-                icon: Icons.groups_outlined,
+                icon: LucideIcons400.users,
                 title: context.tr('dash_no_groups'),
                 subtitle: context.tr('dash_no_groups_sub'),
               );
@@ -391,7 +258,7 @@ class _InlineError extends StatelessWidget {
         children: [
           const ExcludeSemantics(
             child: Icon(
-              Icons.error_outline,
+              LucideIcons400.circleAlert,
               size: AppIconSize.lg,
               color: AppColors.error,
             ),
@@ -427,6 +294,219 @@ class _DashboardError extends StatelessWidget {
         child: MaamoraErrorState(
           title: message ?? context.tr('dash_error_title'),
           onRetry: onRetry,
+        ),
+      ),
+    );
+  }
+}
+
+// ── Hero (app-design « معاً » panel) ────────────────────────────────────────
+
+class _CommunityHero extends ConsumerWidget {
+  const _CommunityHero({required this.ambassador, required this.groupsCount});
+
+  final Ambassador ambassador;
+  final int groupsCount;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final balance = ref.watch(walletBalanceProvider);
+    final name = ambassador.fullName.trim().split(' ').first;
+    final unit = context.tr('dash_unit_dh');
+
+    return Container(
+      padding: const EdgeInsets.all(MaamoraSpacing.screen),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(MaamoraRadius.sheet),
+        gradient: const LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: [MaamoraColors.textPrimary, MaamoraGradients.heroNavyFrom],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: MaamoraColors.shadowInk.withValues(alpha: 0.2),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+            spreadRadius: -14,
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      context.tr('dash_greeting', args: {'name': name}),
+                      style: context.text.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: MaamoraColors.onPrimary,
+                        height: 1.2,
+                      ),
+                    ),
+                    const SizedBox(height: MaamoraSpacing.xs),
+                    Text(
+                      context.tr('dash_subtitle'),
+                      style: context.text.bodySmall?.copyWith(
+                        color: MaamoraColors.onNavyMuted,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: MaamoraSpacing.md),
+              LevelBadge(level: ambassador.level, showRate: false),
+            ],
+          ),
+          const SizedBox(height: MaamoraSpacing.screen),
+          // Inner translucent card, like the design's savings card.
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(MaamoraSpacing.lg),
+            decoration: BoxDecoration(
+              color: MaamoraColors.onNavyTile,
+              borderRadius: BorderRadius.circular(MaamoraRadius.card),
+              border: Border.all(
+                color: MaamoraColors.onPrimary.withValues(alpha: 0.08),
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.tr('dash_total_earned'),
+                  style: context.text.bodySmall?.copyWith(
+                    color: MaamoraColors.onNavy,
+                  ),
+                ),
+                const SizedBox(height: MaamoraSpacing.xs),
+                balance.when(
+                  data: (value) => AnimatedNumber(
+                    value: value,
+                    suffix: ' $unit',
+                    style: context.text.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: MaamoraColors.primary,
+                      height: 1.1,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                  loading: () => const SizedBox(
+                    height: 36,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: MaamoraColors.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+                  error: (_, _) => Text(
+                    context.tr('dash_balance_error'),
+                    style: context.text.bodyMedium?.copyWith(
+                      color: MaamoraColors.onNavy,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: MaamoraSpacing.xs),
+                Text(
+                  context.tr('dash_paid_friday'),
+                  style: context.text.labelSmall?.copyWith(
+                    color: MaamoraColors.onNavyMuted,
+                  ),
+                ),
+                const SizedBox(height: MaamoraSpacing.lg),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _HeroTile(
+                        value: '$groupsCount',
+                        label: context.tr('dash_groups'),
+                      ),
+                    ),
+                    const SizedBox(width: MaamoraSpacing.sm),
+                    Expanded(
+                      child: _HeroTile(
+                        value: '${ambassador.totalValidatedMembers}',
+                        label: context.tr('dash_referrals'),
+                      ),
+                    ),
+                    const SizedBox(width: MaamoraSpacing.sm),
+                    Expanded(
+                      child: _HeroTile(
+                        value: ambassador.level.trLabel(context),
+                        label: context.tr('dash_level'),
+                        accent: true,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroTile extends StatelessWidget {
+  const _HeroTile({
+    required this.value,
+    required this.label,
+    this.accent = false,
+  });
+
+  final String value;
+  final String label;
+
+  /// Orange value, like the design's level tile.
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return MergeSemantics(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          vertical: MaamoraSpacing.md,
+          horizontal: MaamoraSpacing.sm,
+        ),
+        decoration: BoxDecoration(
+          color: MaamoraColors.onNavyTile,
+          borderRadius: BorderRadius.circular(MaamoraRadius.input),
+        ),
+        child: Column(
+          children: [
+            Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: accent ? MaamoraColors.primary : MaamoraColors.onPrimary,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelSmall?.copyWith(
+                color: MaamoraColors.onNavyMuted,
+              ),
+            ),
+          ],
         ),
       ),
     );

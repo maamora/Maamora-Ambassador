@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../design_system/design_system.dart';
 import '../../../core/l10n/app_strings.dart';
@@ -106,24 +107,24 @@ class _RedemptionConfirmationSheetState
               child: Column(
                 children: [
                   _DetailRow(
-                    icon: Icons.star_outline,
+                    icon: LucideIcons400.star,
                     label: context.tr('rd_amount'),
                     value: widget.pointsLabel,
                   ),
                   _DetailRow(
-                    icon: Icons.account_balance_outlined,
+                    icon: LucideIcons400.landmark,
                     label: context.tr('rd_method'),
                     value: widget.method,
                   ),
                   _DetailRow(
-                    icon: Icons.payments_outlined,
+                    icon: LucideIcons400.banknote,
                     label: context.tr('rd_value'),
                     value: widget.valueLabel,
                     valueColor: MaamoraColors.primaryText,
                     valueBold: true,
                   ),
                   _DetailRow(
-                    icon: Icons.account_circle_outlined,
+                    icon: LucideIcons400.circleUser,
                     label: context.tr('rd_destination'),
                     value: widget.destination,
                     isLast: true,

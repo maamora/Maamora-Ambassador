@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/design/app_motion.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -142,7 +143,7 @@ class _AdminAuditLogScreenState extends State<AdminAuditLogScreen> {
           padding: const EdgeInsets.all(MaamoraSpacing.lg),
           children: [
             MaamoraEmptyState(
-              icon: Icons.history_rounded,
+              icon: LucideIcons400.history,
               title: context.tr('ad_log_empty'),
             ),
           ],
@@ -184,7 +185,7 @@ class _AdminAuditLogScreenState extends State<AdminAuditLogScreen> {
         children: [
           Text(
             context.tr('ad_log_title'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 24,
               fontWeight: FontWeight.w800,
               color: _onBackground,
@@ -193,7 +194,10 @@ class _AdminAuditLogScreenState extends State<AdminAuditLogScreen> {
           if (!_isLoading)
             Text(
               context.tr('ad_log_count', args: {'n': '${_logs.length}'}),
-              style: GoogleFonts.cairo(fontSize: 13, color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(
+                fontSize: 13,
+                color: _onSurfaceVariant,
+              ),
             ),
         ],
       ),
@@ -214,7 +218,7 @@ class _AuditEntryRow extends StatelessWidget {
       builder: (_) => AlertDialog(
         title: Text(
           context.tr('ad_details'),
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+          style: GoogleFonts.tajawal(fontWeight: FontWeight.w700),
         ),
         content: SingleChildScrollView(
           child: Column(
@@ -225,7 +229,7 @@ class _AuditEntryRow extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 6),
                     child: Text(
                       '${e.key}: ${e.value}',
-                      style: GoogleFonts.cairo(fontSize: 14),
+                      style: GoogleFonts.tajawal(fontSize: 14),
                     ),
                   ),
                 )
@@ -251,37 +255,37 @@ class _AuditEntryRow extends StatelessWidget {
     final metadata = entryData['metadata'] as Map<String, dynamic>? ?? {};
 
     // Map icons and readable action names based on action code
-    IconData icon = Icons.info_outline;
+    IconData icon = LucideIcons400.info;
     String actionLabel = action;
 
     if (action == 'set_ambassador_status' || action == 'accept_ambassador') {
       if (metadata['status'] == 'active' || action == 'accept_ambassador') {
-        icon = Icons.person_add_rounded;
+        icon = LucideIcons400.userPlus;
         actionLabel = context.tr('ad_act_accepted');
       } else if (metadata['status'] == 'rejected') {
-        icon = Icons.person_remove_rounded;
+        icon = LucideIcons400.userMinus;
         actionLabel = context.tr('ad_act_refused');
       } else if (metadata['status'] == 'paused') {
-        icon = Icons.block_rounded;
+        icon = LucideIcons400.ban;
         actionLabel = context.tr('ad_act_suspended');
       } else {
-        icon = Icons.person_outline;
+        icon = LucideIcons400.user;
         actionLabel = context.tr('ad_act_status');
       }
     } else if (action == 'assign_commission') {
-      icon = Icons.payments_outlined;
+      icon = LucideIcons400.banknote;
       actionLabel = context.tr('ad_act_commission');
     } else if (action == 'create_invite_code') {
-      icon = Icons.link;
+      icon = LucideIcons400.link;
       actionLabel = context.tr('ad_act_invite');
     } else if (action == 'revoke_invite_code') {
-      icon = Icons.link_off_rounded;
+      icon = LucideIcons400.unlink;
       actionLabel = context.tr('ad_act_revoke');
     } else if (action == 'admin_set_group_members') {
-      icon = Icons.build_rounded;
+      icon = LucideIcons400.wrench;
       actionLabel = context.tr('ad_act_counter');
     } else if (action == 'create_payout') {
-      icon = Icons.payments_rounded;
+      icon = LucideIcons400.banknote;
       actionLabel = context.tr('ad_act_payment');
     }
 
@@ -371,7 +375,7 @@ class _AuditEntryRow extends StatelessWidget {
                     Expanded(
                       child: Text(
                         actionLabel,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: _onBackground,
@@ -385,7 +389,7 @@ class _AuditEntryRow extends StatelessWidget {
                         child: const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 6),
                           child: Icon(
-                            Icons.info_outline,
+                            LucideIcons400.info,
                             size: 16,
                             color: _primary,
                           ),
@@ -393,7 +397,7 @@ class _AuditEntryRow extends StatelessWidget {
                       ),
                     Text(
                       formattedDate,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 11,
                         color: _onSurfaceVariant,
                       ),
@@ -403,7 +407,7 @@ class _AuditEntryRow extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   target,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: _primary,
@@ -412,7 +416,7 @@ class _AuditEntryRow extends StatelessWidget {
                 if (detailText.isNotEmpty)
                   Text(
                     detailText,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       color: _onSurfaceVariant,
                       height: 1.3,

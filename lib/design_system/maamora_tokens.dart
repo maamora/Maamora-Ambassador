@@ -21,9 +21,10 @@ abstract final class MaamoraColors {
 
   // ── Brand ──
   static const Color primary = AppColors.primary; // #FB7701 Maamora orange
-  static const Color primarySoft = Color(0xFFFFF0E6); // primary @ ~9% on white
-  static final Color primaryHairline =
-      AppColors.primary.withValues(alpha: 0.30); // focus rings / soft borders
+  static const Color primarySoft = Color(0xFFFFF1E4); // primary @ ~9% on white
+  static final Color primaryHairline = AppColors.primary.withValues(
+    alpha: 0.30,
+  ); // focus rings / soft borders
 
   /// Small orange text (< 18px) — AA 4.6:1 on white. Alias, same value as
   /// `AppColors.primaryText`.
@@ -35,31 +36,39 @@ abstract final class MaamoraColors {
 
   // ── Navy (the deep brand anchor) ──
   static const Color textPrimary = AppColors.onBackground; // #1A2433
-  static const Color textSecondary = AppColors.onSurfaceVariant; // #8A8078
-  static const Color textFaint = Color(0xFFA79E95); // textSecondary @ 55% on cream
+  static const Color textSecondary = AppColors.onSurfaceVariant; // #6B7486
+  static const Color textFaint = Color(
+    0xFF9AA3B2,
+  ); // textSecondary @ 55% on cream
 
   /// Accessible secondary grey (AA 4.5:1+ on white/cream). Alias of
   /// `AppColors.textMuted`.
   static const Color textMuted = AppColors.textMuted; // #7E746D
 
   // ── Surfaces (light theme) ──
-  static const Color scaffold = Color(0xFFFAF5F0); // cream — charte officielle
+  static const Color scaffold = Color(
+    0xFFF5F4F2,
+  ); // page background (app-design)
   static const Color surface = AppColors.surface; // #FFFFFF cards
   static const Color surfaceElevated = Color(0xFFFFFFFF);
-  static const Color surfaceLow =
-      Color(0xFFF2EDE7); // warm input fill (cream × card border blend)
-  static const Color creamIntense =
-      Color(0xFFF2EBE4); // page tint under hero cards
+  static const Color surfaceLow = Color(
+    0xFFF6F5F3,
+  ); // input fill (cream × card border blend)
+  static const Color creamIntense = Color(
+    0xFFF0EEE9,
+  ); // page tint under hero cards
 
   // ── Hairlines / borders ──
   static const Color border = AppColors.cardBorder; // #E8DDD3
   static const Color borderStrong = AppColors.outlineVariant; // #E0D5C8
-  static const Color onCreamDivider = Color(0xFFE4D9CE); // border @ 82% on cream
+  static const Color onCreamDivider = Color(
+    0xFFECEAE5,
+  ); // border @ 82% on cream
 
   // ── Status ──
   static const Color success = AppColors.success; // #2E7D32
-  static const Color successSoft = Color(0xFFDCEEE3); // tertiaryContainer
-  static const Color successOn = Color(0xFF1B4332); // onTertiaryContainer
+  static const Color successSoft = Color(0xFFE6F5EE); // tertiaryContainer
+  static const Color successOn = Color(0xFF0F5C3C); // onTertiaryContainer
   static const Color warning = AppColors.tierGold; // #D4AF37 doubles as warning
   static const Color warningSoft = AppColors.secondaryContainer; // #FCEBC9
   static const Color danger = AppColors.error; // #B3261E
@@ -68,7 +77,7 @@ abstract final class MaamoraColors {
   // ── Status edges & deeps — charte-derived only (documented lerps) ──
   // Edge = base status color lerped toward white for hairline borders;
   // Deep = lerped toward black for chip foreground text.
-  static const Color successEdge = Color(0xFF88C4A0); // success × white 43%
+  static const Color successEdge = Color(0xFF9FD3BC); // success × white 43%
   static const Color dangerEdge = Color(0xFFE8A8A4); // danger × white 43%
   static const Color warningEdge = Color(0xFFE8C070); // warning × white 50%
   static const Color dangerDeep = Color(0xFF8B1E1A); // danger × black 18%
@@ -84,27 +93,40 @@ abstract final class MaamoraColors {
   static const Color tierPlatinum = AppColors.tierPlatinum; // #7DE3E8
 
   // ── Info accents derived from navy ──
-  static const Color navySoft =
-      Color(0xFFE4E9F1); // navy @ 8% mixed over white — used for payout rows
-  static const Color navyOnSoft = Color(0xFF31445C); // navy @ 72% over white
+  static const Color navySoft = Color(
+    0xFFEAF0F7,
+  ); // navy @ 8% mixed over white — used for payout rows
+  static const Color navyOnSoft = Color(0xFF2C405C); // navy @ 72% over white
 
   // ── Admin badge neutrals (charte-derived greys / info-blue) ──
   static const Color infoBlue = Color(0xFF1A5FAD); // navy lerped toward blue
-  static const Color infoBlueSoft = Color(0xFFD6E8FF); // infoBlue × white 85%
+  static const Color infoBlueSoft = Color(0xFFE6EEFC); // infoBlue × white 85%
   static const Color peach = Color(0xFFFFD4A8); // primary × white 40%
-  static const Color whatsapp =
-      Color(0xFF25D366); // third-party brand green (kept for WA affordance)
-  static const Color whatsappLight =
-      Color(0xFF3EDC81); // whatsapp × white 30% (button gradient highlight)
+  static const Color whatsapp = Color(
+    0xFF25D366,
+  ); // third-party brand green (kept for WA affordance)
+  static const Color whatsappLight = Color(
+    0xFF3EDC81,
+  ); // whatsapp × white 30% (button gradient highlight)
 
   // ── Primary halo (wallet card glow) ──
-  static const Color primaryHalo =
-      Color(0x2EFB7701); // primary @ 18% alpha, over transparent
-  static const Color primaryHaloEnd =
-      Color(0x00FB7701); // primary @ 0% alpha, radial fade-out
+  static const Color primaryHalo = Color(
+    0x2EFB7701,
+  ); // primary @ 18% alpha, over transparent
+  static const Color primaryHaloEnd = Color(
+    0x00FB7701,
+  ); // primary @ 0% alpha, radial fade-out
+
+  // ── On navy surfaces (app-design hero panels) ──
+  static const Color onNavy = Color(0xFFDCE5F0); // secondary text on navy
+  static const Color onNavyMuted = Color(0xFF9FB0C6); // captions on navy
+  static const Color onNavyTile = Color(0x14FFFFFF); // white @ 8% tiles
+
+  // ── Light end of the brand orange gradient (progress, CTA sheen) ──
+  static const Color orangeLight = Color(0xFFFFB35C);
 
   // ── Warm shadow ink (never pure black) ──
-  static const Color shadowInk = Color(0xFF1A2433); // navy as shadow color
+  static const Color shadowInk = Color(0xFF16273D); // navy as shadow color
 }
 
 abstract final class MaamoraDarkColors {
@@ -126,7 +148,7 @@ abstract final class MaamoraDarkColors {
 abstract final class MaamoraShadows {
   static const List<BoxShadow> soft = [
     BoxShadow(
-      color: Color(0x0F1A2433), // navy @ 6%
+      color: Color(0x1416273D), // navy @ 8%
       blurRadius: 14,
       offset: Offset(0, 4),
     ),
@@ -134,7 +156,7 @@ abstract final class MaamoraShadows {
 
   static const List<BoxShadow> raised = [
     BoxShadow(
-      color: Color(0x1A1A2433), // navy @ 10%
+      color: Color(0x1A16273D), // navy @ 10%
       blurRadius: 24,
       offset: Offset(0, 10),
     ),
@@ -142,16 +164,16 @@ abstract final class MaamoraShadows {
 
   /// Colored glow used sparingly (hero balance card, pinned leaderboard row).
   static List<BoxShadow> glow(Color color, [double alpha = 0.32]) => [
-        BoxShadow(
-          color: color.withValues(alpha: alpha),
-          blurRadius: 24,
-          offset: const Offset(0, 10),
-        ),
-      ];
+    BoxShadow(
+      color: color.withValues(alpha: alpha),
+      blurRadius: 24,
+      offset: const Offset(0, 10),
+    ),
+  ];
 }
 
 abstract final class MaamoraRadius {
-  static const double card = 18;
+  static const double card = 20;
   static const double cardSm = 16;
   static const double sheet = 24;
   static const double input = 14;
@@ -187,8 +209,8 @@ abstract final class MaamoraMotion {
 
 abstract final class MaamoraGradients {
   // Hero cards (existing design_kit palette, kept verbatim).
-  static const Color heroOrangeTo = Color(0xFFFF9A44); // primary tinted 40%
-  static const Color heroNavyFrom = Color(0xFF283656); // navy lifted
+  static const Color heroOrangeTo = Color(0xFFFF9A3D); // primary tinted 40%
+  static const Color heroNavyFrom = Color(0xFF20344F); // navy lifted
   static const List<Color> heroOrange = [heroOrangeTo, MaamoraColors.primary];
   static const List<Color> heroNavy = [heroNavyFrom, MaamoraColors.textPrimary];
 
@@ -234,7 +256,7 @@ class MaamoraTierStyle {
   final Color glow;
   final Color onColor;
   const MaamoraTierStyle(this.gradient, this.glow, this.onColor)
-      : assert(gradient.length == 3);
+    : assert(gradient.length == 3);
 
   static final MaamoraTierStyle neutral = MaamoraTierStyle(
     [
@@ -245,12 +267,21 @@ class MaamoraTierStyle {
     MaamoraColors.navyOnSoft,
     Color(0xFFF6E9DF),
   );
-  static final MaamoraTierStyle bronze =
-      MaamoraTierStyle(MaamoraGradients.bronze, AppColors.tierBronze, Colors.white);
-  static final MaamoraTierStyle silver =
-      MaamoraTierStyle(MaamoraGradients.silver, AppColors.tierSilver, Colors.white);
-  static final MaamoraTierStyle gold =
-      MaamoraTierStyle(MaamoraGradients.gold, AppColors.tierGold, Colors.white);
+  static final MaamoraTierStyle bronze = MaamoraTierStyle(
+    MaamoraGradients.bronze,
+    AppColors.tierBronze,
+    Colors.white,
+  );
+  static final MaamoraTierStyle silver = MaamoraTierStyle(
+    MaamoraGradients.silver,
+    AppColors.tierSilver,
+    Colors.white,
+  );
+  static final MaamoraTierStyle gold = MaamoraTierStyle(
+    MaamoraGradients.gold,
+    AppColors.tierGold,
+    Colors.white,
+  );
 
   static MaamoraTierStyle ofLevel(int index) {
     // Mirror of AmbassadorLevel without importing models here.
@@ -262,8 +293,11 @@ class MaamoraTierStyle {
       case 3:
         return gold;
       case 4:
-        return MaamoraTierStyle(MaamoraGradients.platinum,
-            AppColors.tierPlatinum, MaamoraColors.textPrimary);
+        return MaamoraTierStyle(
+          MaamoraGradients.platinum,
+          AppColors.tierPlatinum,
+          MaamoraColors.textPrimary,
+        );
       default:
         return neutral;
     }

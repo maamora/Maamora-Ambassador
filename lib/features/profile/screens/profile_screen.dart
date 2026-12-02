@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/shared_app_bar.dart';
 import 'package:flutter/services.dart';
@@ -120,7 +121,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       radius: 44,
                                       backgroundColor: AppColors.outlineVariant,
                                       child: Icon(
-                                        Icons.person_outline,
+                                        LucideIcons400.user,
                                         size: 48,
                                         color: AppColors.onSurfaceVariant,
                                       ),
@@ -157,7 +158,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                           const SizedBox(width: 4),
                                           Text(
                                             ambassador.level.trLabel(context),
-                                            style: GoogleFonts.cairo(
+                                            style: GoogleFonts.tajawal(
                                               fontSize: 11,
                                               fontWeight: FontWeight.w700,
                                               color: MaamoraColors.onPrimary,
@@ -172,7 +173,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               const SizedBox(height: 12),
                               Text(
                                 ambassador.fullName,
-                                style: GoogleFonts.cairo(
+                                style: GoogleFonts.tajawal(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.onSurface,
@@ -183,7 +184,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Icon(
-                                    Icons.location_on_outlined,
+                                    LucideIcons400.mapPin,
                                     size: 16,
                                     color: AppColors.onSurfaceVariant,
                                   ),
@@ -192,7 +193,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     ambassador.city.isEmpty
                                         ? context.tr('profile_unknown_city')
                                         : ambassador.city,
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.tajawal(
                                       fontSize: 14,
                                       color: AppColors.onSurfaceVariant,
                                     ),
@@ -285,7 +286,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   ),
                                   // Payout Method
                                   _buildSettingRow(
-                                    icon: Icons.account_balance_wallet_outlined,
+                                    icon: LucideIcons400.wallet,
                                     iconBg: AppColors.outlineVariant.withValues(
                                       alpha: 0.6,
                                     ),
@@ -322,7 +323,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                                       : context.tr(
                                                           'profile_configure',
                                                         )),
-                                            style: GoogleFonts.cairo(
+                                            style: GoogleFonts.tajawal(
                                               fontSize: 13,
                                               fontWeight:
                                                   ambassador.payoutMethod !=
@@ -353,7 +354,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   ),
                                   // ID Status
                                   _buildSettingRow(
-                                    icon: Icons.badge_rounded,
+                                    icon: LucideIcons400.idCard,
                                     iconBg: AppColors.outlineVariant.withValues(
                                       alpha: 0.6,
                                     ),
@@ -379,7 +380,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                           const SizedBox(width: 4),
                                           Text(
                                             context.tr('profile_verified'),
-                                            style: GoogleFonts.cairo(
+                                            style: GoogleFonts.tajawal(
                                               fontSize: 12,
                                               fontWeight: FontWeight.w600,
                                               color: MaamoraColors.successOn,
@@ -395,7 +396,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   ),
                                   // Language
                                   _buildSettingRow(
-                                    icon: Icons.language_rounded,
+                                    icon: LucideIcons400.globe,
                                     iconBg: AppColors.outlineVariant.withValues(
                                       alpha: 0.6,
                                     ),
@@ -411,7 +412,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                                   'ar'
                                               ? 'العربية'
                                               : 'Français',
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.tajawal(
                                             fontSize: 13,
                                             color: AppColors.onSurfaceVariant,
                                           ),
@@ -449,7 +450,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(15),
                               child: _buildSettingRow(
-                                icon: Icons.workspace_premium_outlined,
+                                icon: LucideIcons400.award,
                                 iconBg: AppColors.primaryContainer.withValues(
                                   alpha: 0.12,
                                 ),
@@ -553,14 +554,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   Icon(
-                                    Icons.logout_rounded,
+                                    LucideIcons400.logOut,
                                     color: AppColors.error,
                                     size: 20,
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
                                     context.tr('profile_logout'),
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.tajawal(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.error,
@@ -590,7 +591,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         children: [
           Text(
             value,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               color: AppColors.primaryContainer,
@@ -599,7 +600,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           const SizedBox(height: 4),
           Text(
             label,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 12,
               fontWeight: FontWeight.w500,
               color: AppColors.onSurfaceVariant,
@@ -617,7 +618,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         alignment: AlignmentDirectional.centerStart,
         child: Text(
           title.toUpperCase(),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 12,
             fontWeight: FontWeight.w700,
             color: AppColors.onSurfaceVariant,
@@ -644,7 +645,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
-                    Icons.link,
+                    LucideIcons400.link,
                     color: AppColors.primaryContainer,
                     size: 20,
                   ),
@@ -656,7 +657,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     children: [
                       Text(
                         context.tr('profile_my_link'),
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                           color: AppColors.onSurface,
@@ -664,7 +665,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       ),
                       Text(
                         link,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 13,
                           color: AppColors.onSurfaceVariant,
                         ),
@@ -677,7 +678,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   opacity: _copied ? 0.0 : 0.5,
                   duration: const Duration(milliseconds: 200),
                   child: const Icon(
-                    Icons.content_copy_rounded,
+                    LucideIcons400.copy,
                     color: AppColors.onSurfaceVariant,
                     size: 20,
                   ),
@@ -703,14 +704,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(
-                      Icons.check_circle_rounded,
+                      LucideIcons400.circleCheck,
                       color: MaamoraColors.onPrimary,
                       size: 20,
                     ),
                     const SizedBox(width: 8),
                     Text(
                       context.tr('profile_copied'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                         color: MaamoraColors.onPrimary,
@@ -750,7 +751,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             Expanded(
               child: Text(
                 title,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: AppColors.onSurface,
@@ -793,7 +794,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 children: [
                   Text(
                     context.tr('profile_whatsapp'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
                       color: MaamoraColors.textPrimary,
@@ -801,7 +802,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                   Text(
                     context.tr('profile_fast'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 13,
                       color: MaamoraColors.textSecondary,
                     ),

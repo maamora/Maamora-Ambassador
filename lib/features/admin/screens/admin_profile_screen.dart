@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/shared_app_bar.dart';
 import '../../../shared/widgets/design_kit.dart';
@@ -101,7 +102,7 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           context.tr('profile_logout'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 17,
             fontWeight: FontWeight.w800,
             color: _onBackground,
@@ -109,14 +110,14 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
         ),
         content: Text(
           context.tr('ad_logout_confirm'),
-          style: GoogleFonts.cairo(fontSize: 14, color: _onSurfaceVariant),
+          style: GoogleFonts.tajawal(fontSize: 14, color: _onSurfaceVariant),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
             child: Text(
               ctx.tr('common_cancel'),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 color: _onSurfaceVariant,
                 fontWeight: FontWeight.w600,
               ),
@@ -137,7 +138,7 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
             ),
             child: Text(
               ctx.tr('profile_logout'),
-              style: GoogleFonts.cairo(fontWeight: FontWeight.w700),
+              style: GoogleFonts.tajawal(fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -197,7 +198,7 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
             ),
             alignment: Alignment.center,
             child: const Icon(
-              Icons.person_outline,
+              LucideIcons400.user,
               size: 48,
               color: MaamoraColors.textSecondary,
             ),
@@ -205,7 +206,7 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
           const SizedBox(height: 16),
           Text(
             _fullName ?? context.tr('ad_role_admin'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 24,
               fontWeight: FontWeight.w800,
               color: _onBackground,
@@ -224,7 +225,9 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  _isActive ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                  _isActive
+                      ? LucideIcons400.circleCheck
+                      : LucideIcons400.circleX,
                   size: 14,
                   color: _isActive ? _success : _errorColor,
                 ),
@@ -233,7 +236,7 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
                   _isActive
                       ? context.tr('ad_active')
                       : context.tr('ad_inactive'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: _isActive ? _success : _errorColor,
@@ -257,7 +260,7 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
               children: [
                 Text(
                   context.tr('ad_profile_info'),
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: _onBackground,
@@ -265,13 +268,13 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
                 ),
                 const Divider(color: MaamoraColors.surfaceLow, height: 24),
                 _InfoRow(
-                  icon: Icons.email_outlined,
+                  icon: LucideIcons400.mail,
                   label: context.tr('ad_email'),
                   value: _email ?? context.tr('ad_not_set'),
                 ),
                 const SizedBox(height: 12),
                 _InfoRow(
-                  icon: Icons.calendar_today_outlined,
+                  icon: LucideIcons400.calendar,
                   label: context.tr('ad_created_on'),
                   value: _createdAt != null
                       ? _createdAt!.substring(0, 10)
@@ -288,10 +291,10 @@ class _AdminProfileContentState extends State<AdminProfileContent> {
             width: double.infinity,
             child: OutlinedButton.icon(
               onPressed: _confirmLogout,
-              icon: const Icon(Icons.logout_rounded, size: 20),
+              icon: const Icon(LucideIcons400.logOut, size: 20),
               label: Text(
                 context.tr('profile_logout'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontWeight: FontWeight.w700,
                   fontSize: 15,
                 ),
@@ -335,12 +338,15 @@ class _InfoRow extends StatelessWidget {
           children: [
             Text(
               label,
-              style: GoogleFonts.cairo(fontSize: 12, color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(
+                fontSize: 12,
+                color: _onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 4),
             Text(
               value,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: _onBackground,

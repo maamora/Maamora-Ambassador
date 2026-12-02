@@ -69,6 +69,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         bottomNavigationBar: SharedBottomNavBar(
           currentIndex: _currentIndex,
           onTap: _onTabTapped,
+          onProfileTap: () => context.push(AppRoutes.profile),
         ),
       ),
     );

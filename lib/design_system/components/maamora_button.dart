@@ -140,7 +140,7 @@ class _MaamoraButtonState extends State<MaamoraButton> {
             widget.label,
             overflow: TextOverflow.ellipsis,
             maxLines: 1,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: widget.fontSize,
               fontWeight: FontWeight.w800,
               color: fg,

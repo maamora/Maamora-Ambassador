@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../design_system/design_system.dart';
@@ -16,28 +17,28 @@ const Color _orangeLight = MaamoraColors.primarySoft;
 // ── données factices, à remplacer ─────────────────────────────────────────
 List<_DashStat> _mockStats(BuildContext context) => [
   _DashStat(
-    icon: Icons.hourglass_top_rounded,
+    icon: LucideIcons400.hourglass,
     value: '3',
     label: context.tr('ad_dash_pending_amb'),
     iconColor: MaamoraColors.primary,
     iconBg: MaamoraColors.warningSoft,
   ),
   _DashStat(
-    icon: Icons.groups_rounded,
+    icon: LucideIcons400.users,
     value: '7',
     label: context.tr('ad_full_groups'),
     iconColor: _primary,
     iconBg: _orangeLight,
   ),
   _DashStat(
-    icon: Icons.link,
+    icon: LucideIcons400.link,
     value: '12',
     label: context.tr('ad_inv_sent'),
     iconColor: MaamoraColors.success,
     iconBg: MaamoraColors.successSoft,
   ),
   _DashStat(
-    icon: Icons.payments_outlined,
+    icon: LucideIcons400.banknote,
     value: '4',
     label: context.tr('ad_dash_pending_comm'),
     iconColor: MaamoraColors.infoBlue,
@@ -88,7 +89,7 @@ class AdminDashboardScreen extends StatelessWidget {
             children: [
               Text(
                 context.tr('ad_dash_title'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: _onBackground,
@@ -98,7 +99,7 @@ class AdminDashboardScreen extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 context.tr('ad_dash_overview'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
                   color: _onSurfaceVariant,
@@ -119,7 +120,7 @@ class AdminDashboardScreen extends StatelessWidget {
             children: [
               const ExcludeSemantics(
                 child: Icon(
-                  Icons.admin_panel_settings_rounded,
+                  LucideIcons400.shieldUser,
                   color: MaamoraColors.onPrimary,
                   size: 14,
                 ),
@@ -127,7 +128,7 @@ class AdminDashboardScreen extends StatelessWidget {
               const SizedBox(width: MaamoraSpacing.xs),
               Text(
                 context.tr('ad_role_admin'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: MaamoraColors.onPrimary,
@@ -146,7 +147,7 @@ class AdminDashboardScreen extends StatelessWidget {
       children: [
         Text(
           context.tr('ad_dash_summary'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 17,
             fontWeight: FontWeight.w800,
             color: _onBackground,
@@ -179,7 +180,7 @@ class AdminDashboardScreen extends StatelessWidget {
       children: [
         Text(
           context.tr('ad_quick_actions'),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 17,
             fontWeight: FontWeight.w800,
             color: _onBackground,
@@ -187,14 +188,14 @@ class AdminDashboardScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _QuickActionRow(
-          icon: Icons.link,
+          icon: LucideIcons400.link,
           label: context.tr('ad_invite'),
           subtitle: context.tr('ad_generate_link'),
           onTap: () => onNavigateTo?.call('invites'),
         ),
         const SizedBox(height: MaamoraSpacing.sm),
         _QuickActionRow(
-          icon: Icons.person_search_rounded,
+          icon: LucideIcons400.userSearch,
           label: context.tr('ad_pending_apps'),
           subtitle: context.tr('ad_apps_sub'),
           badgeCount: 3,
@@ -202,7 +203,7 @@ class AdminDashboardScreen extends StatelessWidget {
         ),
         const SizedBox(height: MaamoraSpacing.sm),
         _QuickActionRow(
-          icon: Icons.inventory_2_outlined,
+          icon: LucideIcons400.package,
           label: context.tr('ad_full_groups'),
           subtitle: context.tr('ad_groups_sub'),
           badgeCount: 7,
@@ -210,14 +211,14 @@ class AdminDashboardScreen extends StatelessWidget {
         ),
         const SizedBox(height: MaamoraSpacing.sm),
         _QuickActionRow(
-          icon: Icons.payments_outlined,
+          icon: LucideIcons400.banknote,
           label: context.tr('ad_comm_title'),
           subtitle: context.tr('ad_see_history'),
           onTap: () => onNavigateTo?.call('commissions'),
         ),
         const SizedBox(height: MaamoraSpacing.sm),
         _QuickActionRow(
-          icon: Icons.history_rounded,
+          icon: LucideIcons400.history,
           label: context.tr('ad_log_title'),
           subtitle: context.tr('ad_log_sub'),
           onTap: () => onNavigateTo?.call('audit'),
@@ -286,7 +287,7 @@ class _DashStatCard extends StatelessWidget {
                 children: [
                   Text(
                     stat.value,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 28,
                       fontWeight: FontWeight.w800,
                       color: _onBackground,
@@ -298,7 +299,7 @@ class _DashStatCard extends StatelessWidget {
                     stat.label,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
                       color: _onSurfaceVariant,
@@ -371,7 +372,7 @@ class _QuickActionRow extends StatelessWidget {
                     children: [
                       Text(
                         label,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: _onBackground,
@@ -379,7 +380,7 @@ class _QuickActionRow extends StatelessWidget {
                       ),
                       Text(
                         subtitle,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 12,
                           fontWeight: FontWeight.w400,
                           color: _onSurfaceVariant,
@@ -401,7 +402,7 @@ class _QuickActionRow extends StatelessWidget {
                     ),
                     child: Text(
                       '$badgeCount',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: MaamoraColors.onPrimary,

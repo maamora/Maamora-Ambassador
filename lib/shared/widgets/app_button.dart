@@ -51,7 +51,7 @@ class AppButton extends StatelessWidget {
                 child: Text(
                   label,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: fg,

@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'admin_profile_screen.dart';
 import '../../../shared/widgets/shared_app_bar.dart';
@@ -158,15 +159,15 @@ class _AdminAmbassadorDetailsScreenState
         shape: RoundedRectangleBorder(borderRadius: MaamoraRadius.cardR),
         title: Text(
           title,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18),
+          style: GoogleFonts.tajawal(fontWeight: FontWeight.bold, fontSize: 18),
         ),
-        content: body.isEmpty ? null : Text(body, style: GoogleFonts.cairo()),
+        content: body.isEmpty ? null : Text(body, style: GoogleFonts.tajawal()),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
               ctx.tr('common_cancel'),
-              style: GoogleFonts.cairo(color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(color: _onSurfaceVariant),
             ),
           ),
           FilledButton(
@@ -228,7 +229,7 @@ class _AdminAmbassadorDetailsScreenState
         backgroundColor: _surface,
         title: Text(
           title,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18),
+          style: GoogleFonts.tajawal(fontWeight: FontWeight.bold, fontSize: 18),
         ),
         content: TextField(
           controller: tc,
@@ -245,7 +246,7 @@ class _AdminAmbassadorDetailsScreenState
             onPressed: () => Navigator.pop(ctx, null),
             child: Text(
               ctx.tr('common_cancel'),
-              style: GoogleFonts.cairo(color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(color: _onSurfaceVariant),
             ),
           ),
           ValueListenableBuilder<TextEditingValue>(
@@ -279,7 +280,7 @@ class _AdminAmbassadorDetailsScreenState
               backgroundColor: _surface,
               title: Text(
                 context.tr('ad_wallet_pay'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
                 ),
@@ -293,12 +294,12 @@ class _AdminAmbassadorDetailsScreenState
                       'ad_wallet_amount',
                       args: {'n': _walletBalance.toStringAsFixed(2)},
                     ),
-                    style: GoogleFonts.cairo(fontWeight: FontWeight.w600),
+                    style: GoogleFonts.tajawal(fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   Text(
                     context.tr('ad_method_lbl'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       color: _onSurfaceVariant,
                     ),
@@ -323,7 +324,7 @@ class _AdminAmbassadorDetailsScreenState
                   const SizedBox(height: 16),
                   Text(
                     context.tr('ad_ref_lbl'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       color: _onSurfaceVariant,
                     ),
@@ -345,7 +346,7 @@ class _AdminAmbassadorDetailsScreenState
                   onPressed: () => Navigator.pop(ctx, false),
                   child: Text(
                     ctx.tr('common_cancel'),
-                    style: GoogleFonts.cairo(color: _onSurfaceVariant),
+                    style: GoogleFonts.tajawal(color: _onSurfaceVariant),
                   ),
                 ),
                 ElevatedButton(
@@ -500,7 +501,7 @@ class _AdminAmbassadorDetailsScreenState
                 backgroundColor: _cardBorder,
                 child: Text(
                   initials,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                     color: _onSurfaceVariant,
@@ -514,7 +515,7 @@ class _AdminAmbassadorDetailsScreenState
                   children: [
                     Text(
                       a.fullName,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: _onBackground,
@@ -536,7 +537,7 @@ class _AdminAmbassadorDetailsScreenState
                           ),
                           child: Text(
                             a.level.trLabel(context),
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color: _levelColor(a.level),
@@ -552,33 +553,29 @@ class _AdminAmbassadorDetailsScreenState
           ),
           const SizedBox(height: 20),
           _buildInfoRow(
-            Icons.phone_rounded,
+            LucideIcons400.phone,
             context.tr('ad_phone'),
             a.phone,
             ltr: true,
           ),
           const SizedBox(height: 12),
-          _buildInfoRow(
-            Icons.location_on_outlined,
-            context.tr('ad_city'),
-            a.city,
-          ),
+          _buildInfoRow(LucideIcons400.mapPin, context.tr('ad_city'), a.city),
           const SizedBox(height: 12),
           _buildInfoRow(
-            Icons.calendar_today_rounded,
+            LucideIcons400.calendar,
             context.tr('ad_date_joined'),
             joinedDate,
           ),
           const SizedBox(height: 12),
           _buildInfoRow(
-            Icons.people_alt_rounded,
+            LucideIcons400.users,
             context.tr('ad_members_validated'),
             '${a.totalValidatedMembers}',
           ),
           if (_parentAmbassadorName != null) ...[
             const SizedBox(height: 12),
             _buildInfoRow(
-              Icons.person_add_rounded,
+              LucideIcons400.userPlus,
               context.tr('ad_invited_by'),
               _parentAmbassadorName!,
             ),
@@ -600,7 +597,7 @@ class _AdminAmbassadorDetailsScreenState
         const SizedBox(width: MaamoraSpacing.sm),
         Text(
           label,
-          style: GoogleFonts.cairo(fontSize: 13, color: _onSurfaceVariant),
+          style: GoogleFonts.tajawal(fontSize: 13, color: _onSurfaceVariant),
         ),
         const SizedBox(width: MaamoraSpacing.md),
         // Long values never push the row off-screen.
@@ -611,7 +608,7 @@ class _AdminAmbassadorDetailsScreenState
             textDirection: ltr ? TextDirection.ltr : null,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: _onBackground,
@@ -636,7 +633,10 @@ class _AdminAmbassadorDetailsScreenState
         children: [
           Text(
             context.tr('ad_actions'),
-            style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.bold),
+            style: GoogleFonts.tajawal(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 16),
           Wrap(
@@ -646,13 +646,13 @@ class _AdminAmbassadorDetailsScreenState
               if (a.status == AmbassadorStatus.pending) ...[
                 _ActionBtn(
                   label: context.tr('ad_accept_btn'),
-                  icon: Icons.check,
+                  icon: LucideIcons400.check,
                   color: _successColor,
                   onTap: _handleAccept,
                 ),
                 _ActionBtn(
                   label: context.tr('ad_reject'),
-                  icon: Icons.close,
+                  icon: LucideIcons400.x,
                   color: _errorColor,
                   onTap: _handleReject,
                 ),
@@ -660,14 +660,14 @@ class _AdminAmbassadorDetailsScreenState
               if (a.status == AmbassadorStatus.active)
                 _ActionBtn(
                   label: context.tr('ad_suspend'),
-                  icon: Icons.pause,
+                  icon: LucideIcons400.pause,
                   color: MaamoraColors.primaryText,
                   onTap: _handleSuspend,
                 ),
               if (a.status == AmbassadorStatus.paused)
                 _ActionBtn(
                   label: context.tr('ad_reactivate'),
-                  icon: Icons.play_arrow,
+                  icon: LucideIcons400.play,
                   color: _successColor,
                   onTap: _handleReactivate,
                 ),
@@ -684,14 +684,14 @@ class _AdminAmbassadorDetailsScreenState
                   children: [
                     Text(
                       context.tr('ad_balance'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 12,
                         color: _onSurfaceVariant,
                       ),
                     ),
                     Text(
                       '${_walletBalance.toStringAsFixed(2)} DH',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: _successColor,
@@ -701,7 +701,7 @@ class _AdminAmbassadorDetailsScreenState
                 ),
                 ElevatedButton.icon(
                   onPressed: _handlePayout,
-                  icon: const Icon(Icons.account_balance_wallet, size: 18),
+                  icon: const Icon(LucideIcons400.wallet, size: 18),
                   label: Text(context.tr('ad_wallet_pay')),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _successColor,
@@ -723,14 +723,14 @@ class _AdminAmbassadorDetailsScreenState
                   children: [
                     Text(
                       context.tr('ad_balance'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 12,
                         color: _onSurfaceVariant,
                       ),
                     ),
                     Text(
                       '0.00 DH',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: _onBackground,
@@ -752,7 +752,7 @@ class _AdminAmbassadorDetailsScreenState
       children: [
         Text(
           context.tr('ad_comm_history'),
-          style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.bold),
+          style: GoogleFonts.tajawal(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         if (_commissions.isEmpty)
@@ -761,7 +761,7 @@ class _AdminAmbassadorDetailsScreenState
               padding: const EdgeInsets.all(16.0),
               child: Text(
                 context.tr('ad_comm_empty'),
-                style: GoogleFonts.cairo(color: _onSurfaceVariant),
+                style: GoogleFonts.tajawal(color: _onSurfaceVariant),
               ),
             ),
           ),
@@ -784,8 +784,8 @@ class _AdminAmbassadorDetailsScreenState
                   ),
                   child: Icon(
                     c.source == CommissionSource.recruitBonus
-                        ? Icons.person_add
-                        : Icons.shopping_bag,
+                        ? LucideIcons400.userPlus
+                        : LucideIcons400.shoppingBag,
                     size: 16,
                     color: _primary,
                   ),
@@ -800,7 +800,7 @@ class _AdminAmbassadorDetailsScreenState
                             (c.source == CommissionSource.recruitBonus
                                 ? context.tr('ad_bonus_referral')
                                 : 'Commission'),
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                         ),
@@ -809,7 +809,7 @@ class _AdminAmbassadorDetailsScreenState
                         c.createdAt != null
                             ? DateFormat('dd/MM/yy HH:mm').format(c.createdAt!)
                             : '',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 11,
                           color: _onSurfaceVariant,
                         ),
@@ -822,7 +822,7 @@ class _AdminAmbassadorDetailsScreenState
                   children: [
                     Text(
                       '+${c.amount.toStringAsFixed(2)} DH',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
                         color: _successColor,
@@ -872,7 +872,7 @@ class _AdminAmbassadorDetailsScreenState
       ),
       child: Text(
         label,
-        style: GoogleFonts.cairo(
+        style: GoogleFonts.tajawal(
           fontSize: 11,
           fontWeight: FontWeight.bold,
           color: color,
@@ -887,7 +887,7 @@ class _AdminAmbassadorDetailsScreenState
       children: [
         Text(
           context.tr('ad_groups_created'),
-          style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.bold),
+          style: GoogleFonts.tajawal(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 12),
         if (_dealGroups.isEmpty)
@@ -919,7 +919,7 @@ class _AdminAmbassadorDetailsScreenState
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontWeight: FontWeight.w600,
                           fontSize: 13,
                         ),
@@ -929,7 +929,7 @@ class _AdminAmbassadorDetailsScreenState
                           'ad_members_fract',
                           args: {'a': '$members', 'b': '$maxMembers'},
                         ),
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 11,
                           color: _onSurfaceVariant,
                         ),

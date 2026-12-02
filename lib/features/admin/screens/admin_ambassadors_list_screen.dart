@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/design/app_motion.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -308,7 +309,7 @@ class _AdminAmbassadorsListScreenState
           children: [
             if (filtersActive && _ambassadors.isNotEmpty)
               MaamoraEmptyState(
-                icon: Icons.filter_alt_off_outlined,
+                icon: LucideIcons400.funnelX,
                 title: context.tr('ad_no_results'),
                 actionLabel: context.tr('ad_reset_filters'),
                 onAction: () => setState(() {
@@ -354,7 +355,7 @@ class _AdminAmbassadorsListScreenState
         children: [
           Text(
             context.tr('ad_list_all'),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 24,
               fontWeight: FontWeight.w800,
               color: _onBackground,
@@ -363,7 +364,10 @@ class _AdminAmbassadorsListScreenState
           if (!_isLoading && _errorMessage == null)
             Text(
               context.tr('ad_list_count', args: {'n': '${_displayed.length}'}),
-              style: GoogleFonts.cairo(fontSize: 13, color: _onSurfaceVariant),
+              style: GoogleFonts.tajawal(
+                fontSize: 13,
+                color: _onSurfaceVariant,
+              ),
             ),
         ],
       ),
@@ -443,7 +447,7 @@ class _FilterDropdown extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 12,
               fontWeight: FontWeight.w800,
               color: isActive ? MaamoraColors.onPrimary : _onSurfaceVariant,
@@ -455,12 +459,12 @@ class _FilterDropdown extends StatelessWidget {
               value: value,
               isDense: true,
               icon: Icon(
-                Icons.keyboard_arrow_down_rounded,
+                LucideIcons400.chevronDown,
                 size: 16,
                 color: isActive ? MaamoraColors.onPrimary : _onSurfaceVariant,
               ),
               dropdownColor: _surface,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: isActive ? MaamoraColors.onPrimary : _onBackground,
@@ -471,7 +475,7 @@ class _FilterDropdown extends StatelessWidget {
                       value: it.value,
                       child: Text(
                         it.label,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: _onBackground,
@@ -531,7 +535,7 @@ class _AmbassadorRow extends StatelessWidget {
               backgroundColor: MaamoraColors.border,
               child: Text(
                 ambassador.initials,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
                   color: _onSurfaceVariant,
@@ -549,7 +553,7 @@ class _AmbassadorRow extends StatelessWidget {
                       Flexible(
                         child: Text(
                           ambassador.fullName,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: _onBackground,
@@ -572,7 +576,7 @@ class _AmbassadorRow extends StatelessWidget {
                         ),
                         child: Text(
                           ambassador.level,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
                             color: _levelColor(ambassador.level),
@@ -585,7 +589,7 @@ class _AmbassadorRow extends StatelessWidget {
                   Row(
                     children: [
                       const Icon(
-                        Icons.location_on_outlined,
+                        LucideIcons400.mapPin,
                         size: 11,
                         color: _onSurfaceVariant,
                       ),
@@ -593,7 +597,7 @@ class _AmbassadorRow extends StatelessWidget {
                       Flexible(
                         child: Text(
                           ambassador.city,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 12,
                             color: _onSurfaceVariant,
                           ),
@@ -603,7 +607,7 @@ class _AmbassadorRow extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       const Icon(
-                        Icons.people_alt_outlined,
+                        LucideIcons400.users,
                         size: 11,
                         color: _onSurfaceVariant,
                       ),
@@ -611,7 +615,7 @@ class _AmbassadorRow extends StatelessWidget {
                       Flexible(
                         child: Text(
                           '${ambassador.totalValidatedMembers} ${context.tr('lb_members')}',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 12,
                             color: _onSurfaceVariant,
                           ),

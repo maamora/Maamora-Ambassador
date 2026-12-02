@@ -31,7 +31,7 @@ class AppLoader extends StatelessWidget {
               const SizedBox(height: 12),
               Text(
                 label!,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppColors.onSurfaceVariant,

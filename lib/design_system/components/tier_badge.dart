@@ -159,7 +159,7 @@ class _TierBadgeState extends State<TierBadge>
             ],
             Text(
               label,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: fontSize,
                 fontWeight: FontWeight.w800,
                 color: _style.onColor,

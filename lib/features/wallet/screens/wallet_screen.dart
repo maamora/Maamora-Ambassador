@@ -164,7 +164,7 @@ class WalletScreen extends ConsumerWidget {
                                 children: [
                                   CountUpText(
                                     value: balance,
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.tajawal(
                                       fontSize: 50,
                                       fontWeight: FontWeight.w800,
                                       color: MaamoraColors.onPrimary,
@@ -173,7 +173,7 @@ class WalletScreen extends ConsumerWidget {
                                   ),
                                   Text(
                                     context.tr('dash_unit_dh'),
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.tajawal(
                                       fontSize: 24,
                                       fontWeight: FontWeight.w600,
                                       color: MaamoraColors.onPrimary.withValues(
@@ -229,7 +229,7 @@ class WalletScreen extends ConsumerWidget {
                             const SizedBox(width: 8),
                             Text(
                               context.tr('wallet_id_verified'),
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.tajawal(
                                 fontSize: 13,
                                 color: MaamoraColors.onPrimary,
                                 fontWeight: FontWeight.w500,
@@ -324,7 +324,7 @@ class _EarningsBreakdown extends StatelessWidget {
                 children: [
                   Text(
                     context.tr('wallet_history'),
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: MaamoraColors.primaryText,
@@ -534,7 +534,7 @@ class _WalletTxRow extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
                         color: MaamoraColors.textPrimary,
@@ -543,7 +543,7 @@ class _WalletTxRow extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       subtitle,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: MaamoraColors.textFaint,
@@ -564,7 +564,7 @@ class _WalletTxRow extends StatelessWidget {
                         0,
                     prefix: amount.startsWith('+') ? '+' : '-',
                     suffix: ' ${context.tr('dash_unit_dh')}',
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
                       // Digits keep the same width → amounts align in the list.
@@ -578,7 +578,7 @@ class _WalletTxRow extends StatelessWidget {
                   if (!isExpired)
                     Text(
                       typeLabel,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
                         color: MaamoraColors.textFaint,
@@ -688,7 +688,7 @@ class _PayoutMethodSectionState extends State<_PayoutMethodSection>
             children: [
               Text(
                 title,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: MaamoraColors.textPrimary,
@@ -697,7 +697,7 @@ class _PayoutMethodSectionState extends State<_PayoutMethodSection>
               const SizedBox(height: 4),
               Text(
                 subtitle,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w500,
                   color: hasMethod
@@ -746,7 +746,7 @@ class _PayoutMethodSectionState extends State<_PayoutMethodSection>
                     const SizedBox(width: 4),
                     Text(
                       context.tr('wallet_configured'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: MaamoraColors.successOn,
@@ -758,7 +758,7 @@ class _PayoutMethodSectionState extends State<_PayoutMethodSection>
             else
               Text(
                 context.tr('wallet_todo'),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
                   color: MaamoraColors.primary,

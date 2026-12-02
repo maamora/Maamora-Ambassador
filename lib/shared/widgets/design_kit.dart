@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -63,9 +64,9 @@ class LevelBadge extends StatelessWidget {
       case AmbassadorLevel.bronze:
       case AmbassadorLevel.silver:
       case AmbassadorLevel.gold:
-        return Icons.workspace_premium_outlined;
+        return LucideIcons400.award;
       case AmbassadorLevel.neutral:
-        return Icons.emoji_events_outlined;
+        return LucideIcons400.trophy;
     }
   }
 
@@ -102,7 +103,7 @@ class LevelBadge extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: compact ? 11 : 12,
               fontWeight: FontWeight.w800,
               color: MaamoraColors.onPrimary,
@@ -201,7 +202,7 @@ class GradientHeroCard extends StatelessWidget {
                 children: [
                   Text(
                     label,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: MaamoraColors.onPrimary.withValues(alpha: 0.85),
@@ -215,7 +216,7 @@ class GradientHeroCard extends StatelessWidget {
                 AnimatedNumber(
                   value: amount!,
                   suffix: unit.isEmpty ? '' : ' $unit',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 32,
                     fontWeight: FontWeight.w800,
                     color: MaamoraColors.onPrimary,
@@ -225,7 +226,7 @@ class GradientHeroCard extends StatelessWidget {
               else
                 Text(
                   value,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 32,
                     fontWeight: FontWeight.w800,
                     color: MaamoraColors.onPrimary,
@@ -236,7 +237,7 @@ class GradientHeroCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   caption!,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
                     color: MaamoraColors.onPrimary.withValues(alpha: 0.85),
@@ -284,7 +285,7 @@ class StatBox extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               value,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
                 color: AppColors.secondary,
@@ -297,7 +298,7 @@ class StatBox extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: AppColors.textMuted,
@@ -353,12 +354,32 @@ class SectionHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          title,
-          style: GoogleFonts.cairo(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: AppColors.secondary,
+        // app-design section title: orange dot + bold navy label.
+        Expanded(
+          child: Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: const BoxDecoration(
+                  color: AppColors.primary,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: MaamoraSpacing.sm),
+              Flexible(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.tajawal(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.secondary,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         if (action != null)
@@ -371,9 +392,10 @@ class SectionHeader extends StatelessWidget {
             ),
             child: Text(
               action!,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
+                color: AppColors.primaryText,
               ),
             ),
           ),
@@ -425,7 +447,7 @@ class EmptyState extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 14.5,
               fontWeight: FontWeight.w800,
               color: AppColors.secondary,
@@ -436,7 +458,7 @@ class EmptyState extends StatelessWidget {
             Text(
               subtitle!,
               textAlign: TextAlign.center,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w500,
                 color: AppColors.onSurfaceVariant,
@@ -493,7 +515,7 @@ class MaamoraListRow extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.tajawal(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.secondary,
@@ -505,7 +527,7 @@ class MaamoraListRow extends StatelessWidget {
                     subtitle!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.tajawal(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w500,
                       color: AppColors.onSurfaceVariant,

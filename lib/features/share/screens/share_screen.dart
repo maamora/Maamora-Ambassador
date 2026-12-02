@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons_400.dart';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -182,7 +183,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
           MaamoraToast.success(
             context,
             context.tr('share_pasted_synced'),
-            icon: Icons.content_paste_rounded,
+            icon: LucideIcons400.clipboardPaste,
           );
         }
       } else {
@@ -298,7 +299,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
                     child: Text(
                       context.tr('share_qr_title'),
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
                         color: _onBackground,
@@ -315,7 +316,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Icon(
-                        Icons.close_rounded,
+                        LucideIcons400.x,
                         size: 18,
                         color: _onSurfaceVariant,
                       ),
@@ -327,7 +328,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
               Text(
                 context.tr('share_qr_sub'),
                 textAlign: TextAlign.center,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.tajawal(
                   fontSize: 13,
                   color: _onSurfaceVariant,
                   height: 1.4,
@@ -364,7 +365,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
                           child: Text(
                             context.tr('share_qr_error'),
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 12,
                               color: MaamoraColors.danger,
                             ),
@@ -384,7 +385,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
                       ),
                       child: Text(
                         displaySlug,
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: _primary,
@@ -411,7 +412,7 @@ class _ShareScreenState extends ConsumerState<ShareScreen> {
                     );
                     Navigator.of(ctx).pop();
                   },
-                  icon: const Icon(Icons.content_copy_outlined, size: 18),
+                  icon: const Icon(LucideIcons400.copy, size: 18),
                   label: Text(context.tr('share_copy_link')),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _primary,
@@ -709,7 +710,7 @@ class _FrontShareCard extends StatelessWidget {
                         Text(
                           '$displayName · Maamora Ambassador',
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.tajawal(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
                             color: MaamoraColors.onPrimary,
@@ -746,7 +747,7 @@ class _FrontShareCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       code,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 1.6,
@@ -817,7 +818,7 @@ class _BackShareCard extends StatelessWidget {
             ),
             child: Text(
               referralSlug,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 20,
                 fontWeight: FontWeight.w900,
                 letterSpacing: 2,
@@ -883,7 +884,7 @@ class _ReferralLinkBox extends StatelessWidget {
             child: TextField(
               controller: controller,
               onChanged: onChanged,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
                 color: _onBackground,
@@ -911,7 +912,7 @@ class _ReferralLinkBox extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: const Icon(
-                  Icons.restart_alt_rounded,
+                  LucideIcons400.rotateCcw,
                   color: _onSurfaceVariant,
                   size: 18,
                 ),
@@ -931,7 +932,7 @@ class _ReferralLinkBox extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(
-                Icons.content_paste_rounded,
+                LucideIcons400.clipboardPaste,
                 color: _primary,
                 size: 19,
               ),
@@ -949,11 +950,7 @@ class _ReferralLinkBox extends StatelessWidget {
                 color: MaamoraColors.primarySoft,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(
-                Icons.content_copy_outlined,
-                color: _primary,
-                size: 19,
-              ),
+              child: const Icon(LucideIcons400.copy, color: _primary, size: 19),
             ),
           ),
           const SizedBox(width: 8),
@@ -969,7 +966,7 @@ class _ReferralLinkBox extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(
-                Icons.qr_code_rounded,
+                LucideIcons400.qrCode,
                 color: _primary,
                 size: 19,
               ),
@@ -1016,7 +1013,7 @@ class _MessagePreviewSection extends StatelessWidget {
         spans.add(
           TextSpan(
             text: text.substring(lastIndex, match.start),
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.tajawal(
               fontSize: 14,
               fontWeight: FontWeight.w400,
               color: _onBackground,
@@ -1028,7 +1025,7 @@ class _MessagePreviewSection extends StatelessWidget {
       spans.add(
         TextSpan(
           text: match.group(0),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 14,
             fontWeight: FontWeight.w500,
             color: _primary,
@@ -1045,7 +1042,7 @@ class _MessagePreviewSection extends StatelessWidget {
       spans.add(
         TextSpan(
           text: text.substring(lastIndex),
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.tajawal(
             fontSize: 14,
             fontWeight: FontWeight.w400,
             color: _onBackground,
@@ -1069,7 +1066,7 @@ class _MessagePreviewSection extends StatelessWidget {
           children: [
             Text(
               context.tr('share_msg_preview'),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.tajawal(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
                 color: _onSurfaceVariant,
@@ -1083,11 +1080,15 @@ class _MessagePreviewSection extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.edit_outlined, size: 14, color: _primary),
+                    const Icon(
+                      LucideIcons400.pencil,
+                      size: 14,
+                      color: _primary,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       context.tr('share_edit'),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.tajawal(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: _primary,
@@ -1133,14 +1134,14 @@ class _MessagePreviewSection extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(
-                            Icons.edit_note_rounded,
+                            LucideIcons400.notebookPen,
                             size: 13,
                             color: _onSurfaceVariant.withValues(alpha: 0.7),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             context.tr('share_edit'),
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.tajawal(
                               fontSize: 10,
                               color: _onSurfaceVariant.withValues(alpha: 0.8),
                               fontWeight: FontWeight.w500,
@@ -1150,7 +1151,7 @@ class _MessagePreviewSection extends StatelessWidget {
                       ),
                       Text(
                         '10:42 AM',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.tajawal(
                           fontSize: 11,
                           color: _onSurfaceVariant,
                           fontWeight: FontWeight.w400,
